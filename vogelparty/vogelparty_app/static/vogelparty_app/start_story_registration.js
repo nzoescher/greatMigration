@@ -1,6 +1,5 @@
 const registerbutton = document.getElementById("registerBtn");
 const loginbutton = document.getElementById("loginBtn");
-const submitButton = document.getElementById("submit");
 const toucan_seite = document.getElementById("toucan_seite");
 const toucan_vorne = document.getElementById("toucan_vorne");
 const scroll = document.getElementById("chatbox");
@@ -59,13 +58,6 @@ async function loginRegButtonAktionen() {
     hideScroll()
 
 }
-
-submitButton.addEventListener("click", () => {
-
-    scroll.style.visibility = "visible"
-    registerForm.style.visibility = "hidden"
-
-})
 
 function moveToucan() {
     if(beweget <117) {
