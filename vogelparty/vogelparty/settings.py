@@ -25,6 +25,8 @@ DEBUG = not PRODUCTION
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-nur-fuer-lokal')
 
 ALLOWED_HOSTS = ['vogelparty.eu.pythonanywhere.com', '127.0.0.1', 'localhost']
+CSRF_TRUSTED_ORIGINS = ['https://vogelparty.eu.pythonanywhere.com']
+
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
