@@ -25,6 +25,7 @@ DEBUG = not PRODUCTION
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-nur-fuer-lokal')
 
 ALLOWED_HOSTS = ['vogelparty.eu.pythonanywhere.com', '127.0.0.1', 'localhost']
+STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
@@ -117,7 +118,6 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = "vogelparty_app.static/"
 
 
 # Email
