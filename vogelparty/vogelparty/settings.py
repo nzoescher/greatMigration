@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -19,11 +19,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3-3))d3da7$x5^@rj0t!p66!!qid_f@ertt_9@oa$$vny%8$dv'
+PRODUCTION = os.environ.get('PRODUCTION') == '1'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = not PRODUCTION
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-nur-fuer-lokal')
 
 ALLOWED_HOSTS = ['vogelparty.pythonanywhere.com', '127.0.0.1', 'localhost']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
