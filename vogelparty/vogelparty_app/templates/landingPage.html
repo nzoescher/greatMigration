@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vogelparty</title>
+
+    {% tailwind_css %}
+    <script src="{% static 'vogelparty_app/blaetter_rauszoomen.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/start_story_registration.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/typingEffect.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/formulare.js' %}" defer></script>
+</head>
+<body>
+
+<img id="background" src="{% static 'vogelparty_app/dschungel_background.webp' %}" alt=""
+     class="fixed inset-0 w-full h-full object-cover -z-10">
+
+<div class="h-[200vh]">
+    <div class="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
+
+        <picture>
+            <source media="(max-width: 767px)" srcset="{% static 'vogelparty_app/Vogelvordergrund_handy.webp' %}">
+            <img id="blaetter" src="{% static 'vogelparty_app/Vogelvordergrund.webp' %}" alt=""
+                 class="absolute inset-0 w-full h-full object-cover z-10 pointer-events-none">
+        </picture>
+
+        <div id="knopfContainer" class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 opacity-0 invisible">
+            <button id="registerBtn" type="button" class="bg-amber-300 text-amber-950 text-2xl font-bold px-8 py-4 rounded-full shadow-lg transition duration-500 hover:scale-110 cursor-pointer">
+                Register
+            </button>
+
+            <button id="loginBtn" type="button" class="bg-amber-300 text-amber-950 text-2xl font-bold px-8 py-4 rounded-full shadow-lg transition duration-500 hover:scale-110 cursor-pointer">
+                Login
+            </button>
+        </div>
+
+
+
+        <div id="astgruppe" class="absolute bottom-0 right-0 w-[50vw] translate-x-[10%] z-20 pointer-events-none
+                           max-md:w-[90vw] max-md:bottom-[10%]">
+            <img id="ast" src="{% static 'vogelparty_app/ast.webp' %}" alt="" class="w-full invisible">
+            <img id="toucan_seite" src="{% static 'vogelparty_app/toucan_seite.webp' %}" alt=""
+                 class="absolute bottom-[50%] left-[50%] w-[60%] invisible
+                        max-md:scale-150">
+            <img id="toucan_vorne" src="{% static 'vogelparty_app/toucan_vorne.webp' %}" alt=""
+                 class="absolute bottom-[70%] left-[-20%] w-[60%] invisible
+                        max-md:scale-150">
+        </div>
+
+
+        <div id="chatbox" class="absolute bottom-[30%] left-[-40%] w-[45vw] aspect-[2/1]
+            z-30 bg-no-repeat bg-center bg-size-[100%_100%] px-[7vw]
+            grid content-center text-center gap-1 pointer-events-none visible
+            transition delay-150 duration-300 ease-in-out
+
+            max-md:bottom-[70%] max-md:left-[-80%] max-md:w-[90vw]"
+             style="background-image: url('{% static 'vogelparty_app/schriftrollle.webp' %}')">
+            <div id="erste_zeile" class="p-10 text-amber-950 font-bold"></div>
+        </div>
+
+        <div id="registerForm" class="absolute top-1/2 left-[6%] -translate-y-1/2 -rotate-1 w-[28vw] min-w-[340px] max-h-[92vh] overflow-y-auto z-40
+        bg-emerald-950/90 text-amber-50 border-4 border-amber-300 rounded-[2.5rem] shadow-2xl px-10 py-8 visible scale-0
+          transition duration-2000
+            max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[90vw] max-md:min-w-0 max-md:px-6 max-md:rotate-0">
+
+            <h1 class="font-black text-5xl text-amber-300 text-center tracking-tight">Bird UP!</h1>
+            <p class="text-center text-amber-100/80 mt-1 mb-6">Pigeons need not apply.</p>
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="[&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-2
+                    [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300 [&_.errorlist]:text-sm [&_.errorlist]:mt-1 [&_.errorlist]:px-5">
+                    <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-1 px-5">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endfor %}
+
+                <p class="fehler text-orange-300 text-sm text-center whitespace-pre-line"></p>
+                <button id= "submit" class="w-full mt-2 bg-amber-300 text-emerald-950 text-xl font-black py-3 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
+                    Let me in!
+                </button>
+            </form>
+        </div>
+
+        <div id="loginForm" class="absolute top-1/2 left-[6%] -translate-y-1/2 -rotate-1 w-[28vw] min-w-[340px] max-h-[92vh] overflow-y-auto z-40
+        bg-emerald-950/90 text-amber-50 border-4 border-amber-300 rounded-[2.5rem] shadow-2xl px-10 py-8 visible scale-0
+          transition duration-2000
+            max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[90vw] max-md:min-w-0 max-md:px-6 max-md:rotate-0">
+
+            <h1 class="font-black text-5xl text-amber-300 text-center tracking-tight">Login!</h1>
+            <p class="text-center text-amber-100/80 mt-1 mb-6">Hope you didnt forget your credentials.</p>
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="aktion" value="login">
+
+                {% for field in login_form %}
+                    <div class="[&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-2
+                    [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300 [&_.errorlist]:text-sm [&_.errorlist]:mt-1 [&_.errorlist]:px-5">
+                        <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-1 px-5">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+
+                <p class=" fehler text-orange-300 text-sm text-center whitespace-pre-line"></p>
+                <button type="submit" class="w-full mt-2 bg-amber-300 text-emerald-950 text-xl font-black py-3 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
+                    Let me in!
+                </button>
+            </form>
+        </div>
+
+</div>
+</div>
+
+</body>
+</html>

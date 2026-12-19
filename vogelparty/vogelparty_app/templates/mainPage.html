@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}The Great Migration{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+    <script src="{% static 'vogelparty_app/carousel.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/datum.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center"
+      style="background-image: url('{% static 'vogelparty_app/dschungel_background.webp' %}')">
+
+<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
+
+    <header class="grid grid-cols-3 items-center p-8 mb-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2] border-b-8 border-[#e9c25a]
+                max-md:p-2 max-md:h-[8vh]">
+        <p class="text-left max-md:text-xs">Est. 1997</p>
+        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
+        <p class="text-right max-md:text-xs">0.217€</p>
+    </header>
+
+    <div id="Countdown" class="">
+        <p class="text-sm text-[#d4a83a] max-md:text-[10px] text-right"> Take of in...
+        </p>
+
+    </div>
+    <div id="datumsHeader" class="grid grid-cols-3 items-center h-[6vh] px-8 border-y-2 border-[#0f2a1d] text-[#2f5d3a]">
+        <p id="datum" class="text-left max-md:text-xs">Datum</p>
+        <p id="flugbedingungen" class="text-center max-md:text-xs">Flugbedingungen</p>
+        <p id="artikelnummer" class="text-right max-md:text-xs">Nummer vom Artikel</p>
+    </div>
+
+    {% block content %}
+        <section class="relative">
+            <button id="pfeilLinks" type="button" aria-label="Previous"
+                    class="text-[#0f2a1d] absolute left-0 top-1/2 -translate-y-1/2 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
+                ←
+            </button>
+
+            <div id="carousel" class="pt-20 text-[#0f2a1d] flex overflow-scroll scrollbar-none
+                            max-md:pt-0">
+
+                <article class="w-full shrink-0 snap-center transition duration-2000">
+                    <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center text-[#0f2a1d]
+                            max-md:text-5xl">The Great Migration Begins</h1>
+                    <time datetime="2026-12-19"
+                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
+                             max-md:pt-2 max-md:text-xs">
+                            19 December 2026
+                    </time>
+                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
+                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
+                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
+                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
+                </article>
+
+                <article class="w-full shrink-0 snap-center transition duration-2000">
+                    <h1 class="text-7xl font-bold pt-10 text-center text-[#0f2a1d]
+                            max-md:text-5xl">The Great Migration Begins</h1>
+                    <time datetime="2026-12-19"
+                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
+                             max-md:pt-2 max-md:text-xs">
+                        19 December 2026
+                    </time>
+                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
+                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
+                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
+                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
+                </article>
+
+                <article class="w-full shrink-0 snap-center transition duration-2000">
+                    <h1 class="text-7xl font-bold pt-10 text-center text-[#0f2a1d]
+                            max-md:text-5xl">The Great Migration Begins</h1>
+                    <time datetime="2026-12-19"
+                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
+                             max-md:pt-2 max-md:text-xs">
+                        19 December 2026
+                    </time>
+                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
+                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
+                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
+                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
+                </article>
+
+            </div>
+
+            <button id="pfeilRechts" type="button" aria-label="Next"
+                    class="text-[#0f2a1d] absolute right-0 top-1/2 -translate-y-1/2 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
+                max-md:animate-bounce">
+                →
+            </button>
+        </section>
+    {% endblock %}
+
+    <footer class="mt-10 w-full bg-[#0f2a1d] flex items-center justify-center py-4
+               max-md:mt-6 max-md:py-3">
+        <p class="text-2xl text-[#e9c25a] font-black max-md:text-lg">Migration</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

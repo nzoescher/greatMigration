@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrieren</title>
+    {% tailwind_css %}
+</head>
+<body>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Registrieren</button>
+</form>
+
+</body>
+</html>
