@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-3-3))d3da7$x5^@rj0t!p66!!qid_f@ertt_9@oa$$vny%8$dv
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['vogelparty.pythonanywhere.com', '127.0.0.1', 'localhost']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Application definition
