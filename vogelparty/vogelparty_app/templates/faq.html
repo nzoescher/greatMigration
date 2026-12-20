@@ -22,48 +22,17 @@
         <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
         <p class="text-right max-md:text-xs">0.217€</p>
     </header>
-    <nav class="border-y-2 border-[#0f2a1d] bg-[#e9c25a] mb-[2%]">
-        <ul class="flex justify-center divide-x divide-[#0f2a1d]/40
-               overflow-x-auto scrollbar-none max-md:justify-start">
-
-            {% with seite=request.resolver_match.url_name %}
-
-                <li>
-                    <a href="{% url 'main_page' %}"
-                       class="group relative block px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] whitespace-nowrap
-                      {% if seite == 'main_page' %}text-[#e07a2e]{% else %}text-[#0f2a1d]{% endif %}">
-                        Front Page
-                        <span class="absolute left-1/2 bottom-1 h-0.5 bg-[#0f2a1d] -translate-x-1/2 transition-all duration-300
-                             {% if seite == 'main_page' %}w-1/2{% else %}w-0 group-hover:w-1/2{% endif %}"></span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{% url 'faq' %}"
-                       class="group relative block px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] whitespace-nowrap
-                      {% if seite == 'faq' %}text-[#e07a2e]{% else %}text-[#0f2a1d]{% endif %}">
-                        FAQ
-                        <span class="absolute left-1/2 bottom-1 h-0.5 bg-[#0f2a1d] -translate-x-1/2 transition-all duration-300
-                             {% if seite == 'faq' %}w-1/2{% else %}w-0 group-hover:w-1/2{% endif %}"></span>
-                    </a>
-                </li>
-
-                <!-- weitere Einträge genauso -->
-
-            {% endwith %}
-        </ul>
-    </nav>
-
-
-    <div id="uberschriftHeader" class="pt-[1%] flex justify-center items-center">
+    {% include 'navbar.html' %}
+    <div id="uberschriftHeader" class="pt-[1%] flex justify-center items-center max-md:pt-[5%]">
         <div class="relative">
             <h2 class="text-5xl">FAQ</h2>
             <img src="{% static 'vogelparty_app/camren_vogel_pink.webp' %}" alt="Carmen as a pink bird"
-                 class="scale-170 absolute -right-full top-[-20%] translate-x-full">
+                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
+                        max-md:scale-120 max-md:right-[-20%]">
         </div>
     </div>
 
-    <div class="pt-4 px-[30%]">
+    <div class="pt-4 px-[50%] max-md:px-[10%]">
         <hr>
     </div>
 
@@ -76,18 +45,13 @@
         </p>
     </div>
 
-    <div id="alleFrageContainer" class="grid mt-20 py-3 bg-amber-50 mx-[20%]">
+    <div id="alleFrageContainer" class="grid mt-20 py-3 bg-amber-50 mx-[20%] max-md:mx-[5%]">
 
         {% for frage, antwort in faqs %}
             {% include 'faqEintrag.html' %}
         {% endfor %}
 
-
-
     </div>
-
-
-
 </div>
 
 </body>

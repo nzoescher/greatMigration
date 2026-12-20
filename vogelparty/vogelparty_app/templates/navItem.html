@@ -1,0 +1,10 @@
+<li>
+    <a href="{% url link %}"
+       class="group relative block px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] whitespace-nowrap
+              max-md:px-4 max-md:py-2 max-md:tracking-widest
+              {% if seite == link %}text-[#e07a2e]{% else %}text-[#0f2a1d]{% endif %}">
+        {{ text }}
+        <span class="absolute left-1/2 bottom-1 h-0.5 bg-[#0f2a1d] -translate-x-1/2 transition-all duration-300
+                     {% if seite == link %}w-1/2{% else %}w-0 group-hover:w-1/2{% endif %}"></span>
+    </a>
+</li>

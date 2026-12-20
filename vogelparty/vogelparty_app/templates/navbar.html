@@ -1,0 +1,11 @@
+<nav class="border-y-2 border-[#0f2a1d] bg-[#e9c25a]">
+    <ul class="flex justify-center divide-x divide-[#0f2a1d]/40
+               overflow-x-auto scrollbar-none ">
+
+        {% with seite=request.resolver_match.url_name %}
+            {% for link, text in nav_eintraege %}
+                {% include 'navItem.html' %}
+            {% endfor %}
+        {% endwith %}
+    </ul>
+</nav>
