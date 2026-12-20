@@ -23,7 +23,7 @@ PRODUCTION = os.environ.get('PRODUCTION') == '1'
 
 DEBUG = not PRODUCTION
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-nur-fuer-lokal')
-EINLADUNGSCODE = os.environ.get('EINLADUNGSCODE', 'tukan')
+EINLADUNGSCODE = os.environ.get('EINLADUNGSCODE', 'tukan1997')
 
 ALLOWED_HOSTS = ['vogelparty.eu.pythonanywhere.com', '127.0.0.1', 'localhost']
 CSRF_TRUSTED_ORIGINS = ['https://vogelparty.eu.pythonanywhere.com']
