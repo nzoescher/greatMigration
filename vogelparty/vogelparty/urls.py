@@ -6,5 +6,6 @@ from vogelparty_app import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.landing_page, name='landing_page'),
-    path('main/', views.main_page, name="main_page")
+    path('main/', views.main_page, name="main_page"),
+    path("faq/",views.faq, name="faq")
 ]

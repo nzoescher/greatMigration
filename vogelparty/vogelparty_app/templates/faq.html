@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Great Migration - FAQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+    <script src="{% static 'vogelparty_app/antworten_animieren.js' %}" defer></script>
+</head>
+
+<body class="bg-[#f1e8d2] font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d]">
+
+<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
+
+    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
+                max-md:p-2 max-md:h-[8vh]">
+        <p class="text-left max-md:text-xs">Est. 1997</p>
+        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
+        <p class="text-right max-md:text-xs">0.217€</p>
+    </header>
+    <nav class="border-y-2 border-[#0f2a1d] bg-[#e9c25a] mb-[2%]">
+        <ul class="flex justify-center divide-x divide-[#0f2a1d]/40
+               overflow-x-auto scrollbar-none max-md:justify-start">
+
+            {% with seite=request.resolver_match.url_name %}
+
+                <li>
+                    <a href="{% url 'main_page' %}"
+                       class="group relative block px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] whitespace-nowrap
+                      {% if seite == 'main_page' %}text-[#e07a2e]{% else %}text-[#0f2a1d]{% endif %}">
+                        Front Page
+                        <span class="absolute left-1/2 bottom-1 h-0.5 bg-[#0f2a1d] -translate-x-1/2 transition-all duration-300
+                             {% if seite == 'main_page' %}w-1/2{% else %}w-0 group-hover:w-1/2{% endif %}"></span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'faq' %}"
+                       class="group relative block px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] whitespace-nowrap
+                      {% if seite == 'faq' %}text-[#e07a2e]{% else %}text-[#0f2a1d]{% endif %}">
+                        FAQ
+                        <span class="absolute left-1/2 bottom-1 h-0.5 bg-[#0f2a1d] -translate-x-1/2 transition-all duration-300
+                             {% if seite == 'faq' %}w-1/2{% else %}w-0 group-hover:w-1/2{% endif %}"></span>
+                    </a>
+                </li>
+
+                <!-- weitere Einträge genauso -->
+
+            {% endwith %}
+        </ul>
+    </nav>
+
+
+    <div id="uberschriftHeader" class="pt-[1%] flex justify-center items-center">
+        <div class="relative">
+            <h2 class="text-5xl">FAQ</h2>
+            <img src="{% static 'vogelparty_app/camren_vogel_pink.webp' %}" alt="Carmen as a pink bird"
+                 class="scale-170 absolute -right-full top-[-20%] translate-x-full">
+        </div>
+    </div>
+
+    <div class="pt-4 px-[30%]">
+        <hr>
+    </div>
+
+    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
+        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+            This is the page for all those who cannot wait for the biggest bird party there has ever been and still have questions.
+            <br><br>
+            Every important question has been summarised here. Please refrain from contacting us directly.
+            Due to increasing magnetic field disturbances, we will not be able to answer you.
+        </p>
+    </div>
+
+    <div id="alleFrageContainer" class="grid mt-20 py-3 bg-amber-50 mx-[20%]">
+
+        {% for frage, antwort in faqs %}
+            {% include 'faqEintrag.html' %}
+        {% endfor %}
+
+
+
+    </div>
+
+
+
+</div>
+
+</body>
+</html>

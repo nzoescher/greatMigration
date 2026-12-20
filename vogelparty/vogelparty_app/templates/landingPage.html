@@ -39,14 +39,14 @@
 
 
         <div id="astgruppe" class="absolute bottom-0 right-0 w-[50vw] translate-x-[10%] z-20 pointer-events-none
-                           max-md:w-[90vw] max-md:bottom-[10%]">
+                   max-md:w-[90vw] max-md:bottom-[10%]">
             <img id="ast" src="{% static 'vogelparty_app/ast.webp' %}" alt="" class="w-full invisible">
             <img id="toucan_seite" src="{% static 'vogelparty_app/toucan_seite.webp' %}" alt=""
-                 class="absolute bottom-[35%] left-[50%] w-[60%] invisible
-                        max-md:scale-150">
+                 class="absolute bottom-[26%] left-[50%] w-[60%] invisible
+                max-md:scale-150 max-md:origin-bottom">
             <img id="toucan_vorne" src="{% static 'vogelparty_app/toucan_vorne.webp' %}" alt=""
-                 class="absolute bottom-[40%] left-[-20%] w-[60%] invisible
-                        max-md:scale-150">
+                 class="absolute bottom-[35%] left-[-20%] w-[60%] invisible
+                max-md:scale-150 max-md:origin-bottom">
         </div>
 
 
@@ -112,6 +112,40 @@
                 <button type="submit" class="w-full mt-2 bg-amber-300 text-emerald-950 text-xl font-black py-3 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
                     Let me in!
                 </button>
+            </form>
+        </div>
+
+
+        <div id="birdForm" class="absolute top-1/2 left-[6%] -translate-y-1/2 -rotate-1 w-[28vw] min-w-[340px] max-h-[92vh] overflow-y-auto z-40
+    bg-emerald-950/90 text-amber-50 border-4 border-amber-300 rounded-[2.5rem] shadow-2xl px-10 py-8 visible scale-0
+    transition duration-2000
+    max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[90vw] max-md:min-w-0 max-md:px-6 max-md:rotate-0">
+
+            <h1 class="font-black text-5xl text-amber-300 text-center tracking-tight max-md:text-4xl">Who are you?</h1>
+            <p class="text-center text-amber-100/80 mt-1 mb-6">No pressure. You can change your mind later.</p>
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+                <input type="hidden" name="aktion" value="vogel">
+
+                {% for field in guest_form %}
+                    <div class="[&_select]:block [&_select]:w-full [&_select]:bg-amber-50 [&_select]:text-emerald-950 [&_select]:text-lg [&_select]:rounded-full [&_select]:px-5 [&_select]:py-3
+                        [&_select]:border-2 [&_select]:border-amber-300 [&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-amber-300 [&_select]:cursor-pointer
+                        [&_input]:block [&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-3
+                        [&_input]:border-2 [&_input]:border-amber-300 [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300">
+                        <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-2 px-5">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+
+                <p class="fehler text-orange-300 text-sm text-center whitespace-pre-line"></p>
+
+                <button type="submit" class="w-full mt-2 bg-amber-300 text-emerald-950 text-xl font-black py-3 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
+                    That's me!
+                </button>
+                <a href="/main/" class="block text-center text-sm underline text-amber-100/80 hover:text-amber-300">
+                    I'll decide later
+                </a>
             </form>
         </div>
 

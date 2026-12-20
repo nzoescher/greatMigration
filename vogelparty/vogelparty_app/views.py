@@ -1,27 +1,66 @@
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.http import JsonResponse
-from django.shortcuts import render
-from vogelparty_app.forms import RegisterForm
+from django.shortcuts import render, redirect
+from vogelparty_app.forms import RegisterForm, GuestForm
+from vogelparty_app.models import Guest
+from .antwort_fragen_texte import FAQS
+
 
 def landing_page(request):
     if request.method == 'POST':
-        if request.POST.get('aktion') == 'login':
-            form = AuthenticationForm(request, data=request.POST, prefix='login')
-        else:
-            form = RegisterForm(request.POST)
+        aktion = request.POST.get('aktion')
 
-        if not form.is_valid():
+        # Vogelwahl
+        if aktion == 'vogel':
+            if not request.user.is_authenticated:
+                return JsonResponse({'ok': False, 'fehler': {}}, status=403)
+            guest, _ = Guest.objects.get_or_create(user=request.user)
+            form = GuestForm(request.POST, instance=guest)
+            if form.is_valid():
+                form.save()
+                return JsonResponse({'ok': True, 'name': request.user.username})
             return JsonResponse({'ok': False, 'fehler': form.errors.get_json_data()})
 
-        user = form.get_user() if request.POST.get('aktion') == 'login' else form.save()
-        login(request, user)
-        return JsonResponse({'ok': True, 'name': user.username})
+        # Login
+        if aktion == 'login':
+            form = AuthenticationForm(request, data=request.POST, prefix='login')
+            if form.is_valid():
+                user = form.get_user()
+                login(request, user)
+                return JsonResponse({'ok': True, 'name': user.username})
+            return JsonResponse({'ok': False, 'fehler': form.errors.get_json_data()})
+
+        # Registrierung
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return JsonResponse({'ok': True, 'name': user.username})
+        return JsonResponse({'ok': False, 'fehler': form.errors.get_json_data()})
 
     return render(request, 'landingPage.html', {
         'form': RegisterForm(),
         'login_form': AuthenticationForm(prefix='login'),
+        'guest_form': GuestForm(),
     })
 
+
+@login_required(login_url='/')
 def main_page(request):
-    return render(request, "mainPage.html")
+    guest, _ = Guest.objects.get_or_create(user=request.user)
+
+    if request.method == 'POST':
+        form = GuestForm(request.POST, instance=guest)
+        if form.is_valid():
+            form.save()
+            return redirect('main_page')
+    else:
+        form = GuestForm(instance=guest)
+
+    return render(request, 'mainPage.html', {'guest_form': form})
+
+@login_required(login_url="/")
+def faq(request):
+    return render(request, 'faq.html', {'faqs': FAQS})

@@ -12,12 +12,12 @@ var beweget = 0
 
 const introTexte = [
     "PSST! Keep it down. We don't want those damn pigeons to find us!",
-    "You're standing in the middle of the jungle, in a spot no human was ever supposed to find.",
-    "This summer, the world's finest birds are flying in for one night only.",
-    "The flamingos have been practising standing on one leg all year.",
-    "The owls asked who's coming. Twice.",
-    "It's the birthday party of the year: The Great Migration.",
-    "but who are you even?"
+    //"You're standing in the middle of the jungle, in a spot no human was ever supposed to find.",
+    //"This summer, the world's finest birds are flying in for one night only.",
+    //"The flamingos have been practising standing on one leg all year.",
+    //"The owls asked who's coming. Twice.",
+    //"It's the birthday party of the year: The Great Migration.",
+    //"but who are you even?"
 ];
 
 loginbutton.addEventListener("click", async () => {
@@ -56,6 +56,7 @@ async function loginRegButtonAktionen() {
     scroll.style.translate = "100% 0"
     await typeTexts(introTexte)
     hideScroll()
+    showRegister()
 
 }
 
@@ -77,7 +78,6 @@ function wait() {
 
 function hideScroll() {
     scroll.style.visibility = "hidden"
-    registerForm.style.visibility = "visible";
     registerForm.style.scale = 1;
 }
 
@@ -85,3 +85,6 @@ function showScroll() {
     scroll.style.visibility = "visible"
 }
 
+function showRegister() {
+    registerForm.style.visibility = "visible";
+}
