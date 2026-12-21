@@ -1,10 +1,11 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
+from django.db.models import Model
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from vogelparty_app.forms import RegisterForm, GuestForm
-from vogelparty_app.models import Guest
+from vogelparty_app.models import Guest, ZUSAGE
 from .antwort_fragen_texte import FAQS
 
 
@@ -67,4 +68,5 @@ def faq(request):
 
 @login_required(login_url="/")
 def lineup(request):
-    return render(request, 'lineup.html')
+    guests = Guest.objects.filter(zusage = "ja")
+    return render(request, 'lineup.html', {"guests" : guests})
