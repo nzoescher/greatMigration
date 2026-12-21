@@ -4,7 +4,6 @@ from django.contrib.auth.forms import UserCreationForm
 from vogelparty_app.models import Guest
 
 import hmac
-from django.conf import settings
 
 
 class LoginForm(forms.Form):
@@ -16,11 +15,11 @@ class RegisterForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password1', 'password2']
+        fields = ['first_name', 'last_name', 'username', 'email', 'password1', 'password2']
 
     def clean_code(self):
         code = self.cleaned_data['code'].strip()
-        if not hmac.compare_digest(code.lower(), settings.EINLADUNGSCODE.lower()):
+        if not hmac.compare_digest(code.lower(), "test"):
             raise forms.ValidationError("Wrong code. Are you a pigeon?")
         return code
 

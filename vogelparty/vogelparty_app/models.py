@@ -18,5 +18,10 @@ class Guest(models.Model):
     vogel = models.CharField(max_length=60, blank=True)
 
 
+    def __str__(self) -> str:
+        return f"{self.user.username}"
+
+
+
 
 

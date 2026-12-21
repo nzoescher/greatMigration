@@ -60,28 +60,30 @@
             <div id="erste_zeile" class="p-10 text-amber-950 font-bold"></div>
         </div>
 
-        <div id="registerForm" class="absolute top-1/2 left-[6%] -translate-y-1/2 -rotate-1 w-[28vw] min-w-[340px] max-h-[92vh] overflow-y-auto z-40
-        bg-emerald-950/90 text-amber-50 border-4 border-amber-300 rounded-[2.5rem] shadow-2xl px-10 py-8 visible scale-0
-          transition duration-2000
-            max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[90vw] max-md:min-w-0 max-md:px-6 max-md:rotate-0">
+        <div id="registerForm" class="absolute top-1/2 left-[6%] -translate-y-1/2 -rotate-1 w-[28vw] min-w-85 max-h-[92vh] overflow-y-auto z-40
+    bg-emerald-950/90 text-amber-50 border-4 border-amber-300 rounded-[2.5rem] shadow-2xl px-8 py-6 visible scale-0
+    transition duration-2000
+    max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[90vw] max-md:min-w-0 max-md:px-5 max-md:py-5 max-md:rotate-0">
 
-            <h1 class="font-black text-5xl text-amber-300 text-center tracking-tight">Bird UP!</h1>
-            <p class="text-center text-amber-100/80 mt-1 mb-6">Pigeons need not apply.</p>
+            <h1 class="font-black text-4xl text-amber-300 text-center tracking-tight max-md:text-3xl">Bird UP!</h1>
+            <p class="text-center text-sm text-amber-100/80 mb-4">Pigeons need not apply.</p>
 
-            <form method="post" class="space-y-4">
+            <form method="post" class="grid grid-cols-2 gap-x-3 gap-y-2">
                 {% csrf_token %}
 
                 {% for field in form %}
-                <div class="[&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-2
-                    [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300 [&_.errorlist]:text-sm [&_.errorlist]:mt-1 [&_.errorlist]:px-5">
-                    <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-1 px-5">{{ field.label }}</label>
-                    {{ field }}
-                    {{ field.errors }}
-                </div>
+                    <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-span-1{% else %}col-span-2{% endif %}
+            [&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-base [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
+            [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300
+            [&_.errorlist]:text-xs [&_.errorlist]:text-orange-300 [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
+                        <label for="{{ field.id_for_label }}" class="block font-bold text-xs text-amber-200 mb-0.5 px-4">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
                 {% endfor %}
 
-                <p class="fehler text-orange-300 text-sm text-center whitespace-pre-line"></p>
-                <button type="submit" class="w-full mt-2 bg-amber-300 text-emerald-950 text-xl font-black py-3 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
+                <p class="fehler col-span-2 text-orange-300 text-sm text-center whitespace-pre-line"></p>
+                <button type="submit" class="col-span-2 w-full mt-1 bg-amber-300 text-emerald-950 text-lg font-black py-2.5 rounded-full shadow-lg transition duration-300 hover:scale-105 hover:bg-amber-200 cursor-pointer">
                     Let me in!
                 </button>
             </form>

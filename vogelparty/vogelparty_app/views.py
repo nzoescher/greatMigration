@@ -64,3 +64,7 @@ def main_page(request):
 @login_required(login_url="/")
 def faq(request):
     return render(request, 'faq.html', {'faqs': FAQS})
+
+@login_required(login_url="/")
+def lineup(request):
+    return render(request, 'lineup.html')
