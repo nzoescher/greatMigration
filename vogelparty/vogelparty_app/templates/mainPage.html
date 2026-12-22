@@ -11,9 +11,10 @@
     {% tailwind_css %}
     <script src="{% static 'vogelparty_app/carousel.js' %}" defer></script>
     <script src="{% static 'vogelparty_app/datum.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/countdown.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
-<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center">
+<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center bg-[#f1e8d2]">
 
 <div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
 
@@ -24,16 +25,45 @@
         <p class="text-right max-md:text-xs">0.217€</p>
     </header>
     {% include 'navbar.html' %}
-    <div id="Countdown" class="">
-        <p class="text-sm text-[#d4a83a] max-md:text-[10px] text-right"> Take of in...
-        </p>
+    <div id="countdownContainer" class="">
+        <div class="py-5">
+            <div class="max-w-xl mx-auto px-4">
+                <div class="grid grid-cols-4 gap-4 text-center max-md:gap-2">
+
+                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                        <p id="tage" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Days</p>
+                    </div>
+
+                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                        <p id="stunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Hours</p>
+                    </div>
+
+                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                        <p id="minuten" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Minutes</p>
+                    </div>
+
+                    <div class="bg-[#0f2a1d] border-b-4 border-[#e07a2e] rounded-xl py-5 shadow-lg max-md:py-3">
+                        <p id="sekunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e07a2e] tabular-nums max-md:text-3xl">00</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Seconds</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
 
     </div>
+
+
     <div id="datumsHeader" class="grid grid-cols-3 items-center h-[6vh] px-8 border-y-2 border-[#0f2a1d] text-[#2f5d3a]">
         <p id="datum" class="text-left max-md:text-xs">Datum</p>
         <p id="flugbedingungen" class="text-center max-md:text-xs">Flugbedingungen</p>
         <p id="artikelnummer" class="text-right max-md:text-xs">Nummer vom Artikel</p>
     </div>
+
+
 
     {% block content %}
         <section class="relative">

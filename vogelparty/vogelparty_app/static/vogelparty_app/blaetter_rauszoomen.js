@@ -17,9 +17,4 @@ window.addEventListener("scroll", () => {
         knopf.style.opacity = 1;
         document.documentElement.style.overflow = "hidden";
     }
-
-
-
-
-
 });
