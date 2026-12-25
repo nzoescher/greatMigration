@@ -14,8 +14,8 @@ ZUSAGE = [
 
 class Guest(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    zusage = models.CharField(max_length=10, choices=ZUSAGE, default='offen')
-    vogel = models.CharField(max_length=60, blank=True)
+    status = models.CharField(max_length=10, choices=ZUSAGE, default='ja')
+    bird = models.CharField(max_length=60, blank=True)
 
 
     def __str__(self) -> str:

@@ -8,5 +8,7 @@ urlpatterns = [
     path('', views.landing_page, name='landing_page'),
     path('main/', views.main_page, name="main_page"),
     path("faq/",views.faq, name="faq"),
-    path("lineup/", views.lineup, name="lineup")
+    path("lineup/", views.lineup, name="lineup"),
+    path("profile/", views.profile, name="profile"),
+    path("random-generator/", views.random_generator, name="random_generator"),
 ]

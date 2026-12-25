@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Great Migration - Random Bird Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+    <script src="{% static 'vogelparty_app/random_bird_generator.js' %}" defer></script>
+</head>
+
+<body class="bg-[#f1e8d2] font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d]">
+
+<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl">
+
+    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
+                max-md:p-2 max-md:h-[8vh]">
+        <p class="text-left max-md:text-xs">Est. 1997</p>
+        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
+        <p class="text-right max-md:text-xs">0.217€</p>
+    </header>
+    {% include 'navbar.html' %}
+
+    <div id="uberschriftHeader" class="pt-[3%] flex justify-center items-center max-md:pt-[5%]">
+        <div class="relative">
+            <h2 class="text-5xl">Random Bird Generator</h2>
+            <img src="{% static '' %}" alt=""
+                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
+                    max-md:scale-120 max-md:right-[-20%] max-md:top-[-20%]">
+        </div>
+    </div>
+
+    <hr class="mt-4 w-1/3 mx-auto max-md:w-4/5">
+
+    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
+        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+            You changed your mind about coming? Did you change your identity? Here you can change your details which will
+            most definitely not be used against you.
+        </p>
+    </div>
+</div>
+
+<div id="content" class=" bg-[#f1e8d2] text-4xl flex flex-col gap-3 justify-center items-center">
+    <h1 id="birdHeader" class="font-bold"> Birdie</h1>
+
+
+    <img id="birdImage" alt="" class="mb-4 border-4 hidden w-80 h-80 object-cover rounded-xl shadow-lg max-md:w-64 max-md:h-64">
+
+    <button id="button" type="button"
+            class="mt-6 px-8 py-3 mb-10 bg-[#0f2a1d] text-[#e9c25a] text-xl font-black uppercase tracking-[0.2em]
+               rounded-full border-b-4 border-[#e9c25a] shadow-lg cursor-pointer
+               transition duration-300 hover:scale-105 hover:bg-[#1a3d2b]
+               active:scale-95 active:border-b-2
+               max-md:text-base max-md:px-6">
+        Surprise me!
+    </button>
+
+</div>
+
+</body>
+</html>

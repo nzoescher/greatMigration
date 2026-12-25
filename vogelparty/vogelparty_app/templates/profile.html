@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Great Migration - Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+</head>
+
+<body class="bg-[#f1e8d2] font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d]">
+
+<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
+
+    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
+                max-md:p-2 max-md:h-[8vh]">
+        <p class="text-left max-md:text-xs">Est. 1997</p>
+        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
+        <p class="text-right max-md:text-xs">0.217€</p>
+    </header>
+    {% include 'navbar.html' %}
+
+    <div id="uberschriftHeader" class="pt-[3%] flex justify-center items-center max-md:pt-[5%]">
+        <div class="relative">
+            <h2 class="text-5xl">Profile</h2>
+            <img src="{% static '' %}" alt=""
+                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
+                    max-md:scale-120 max-md:right-[-20%] max-md:top-[-20%]">
+        </div>
+    </div>
+
+    <hr class="mt-4 w-1/3 mx-auto max-md:w-4/5">
+
+    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
+        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+            You changed your mind about coming? Did you change your identity? Here you can change your details which will
+            most definitely not be used against you.
+        </p>
+    </div>
+
+    <form method="post" class="grid grid-cols-2 gap-x-3 gap-y-3 max-w-xl mx-auto mt-10 max-md:px-2">
+        {% csrf_token %}
+
+        {% for field in user_form %}
+            <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-span-1{% else %}col-span-2{% endif %}
+                [&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
+                [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
+                [&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
+                <label for="{{ field.id_for_label }}" class="block font-bold text-xs uppercase tracking-wider text-[#2f5d3a] mb-1 px-4">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        {% for field in guest_form %}
+            <div class="col-span-1 max-md:col-span-2
+        [&_select]:w-full [&_select]:bg-white [&_select]:border-2 [&_select]:border-[#0f2a1d] [&_select]:rounded-full [&_select]:px-4 [&_select]:py-1.5
+        [&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-[#e9c25a] [&_select]:cursor-pointer
+        [&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
+        [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
+        [&_select]:text-[#0f2a1d] [&_select]:[color-scheme:light]
+        [&_option]:bg-white [&_option]:text-[#0f2a1d]
+        [&_select]:hover:bg-[#e9c25a]/20
+        [&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
+                <label for="{{ field.id_for_label }}" class="block font-bold text-xs uppercase tracking-wider text-[#2f5d3a] mb-1 px-4">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="col-span-2 mt-2 bg-[#0f2a1d] text-[#e9c25a] font-black py-2.5 rounded-full cursor-pointer transition hover:scale-105">
+            Save changes
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

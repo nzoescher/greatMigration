@@ -54,4 +54,9 @@ FAQS = [
         "Please be considerate: keep the wing span within your own space, and if the other bird "
         "walks away, that is your answer. The peacocks have been warned twice already.",
     ),
+
+    (   "Do we have to bring our own seeds?",
+        "NONONONONONONO",
+    ),
+
 ]

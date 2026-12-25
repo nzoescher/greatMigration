@@ -5,7 +5,7 @@ from vogelparty_app.models import Guest, Bird
 
 @admin.register(Guest)
 class GuestAdmin(admin.ModelAdmin):
-    list_display = ("vorname", "nachname", "zusage", "vogel", "registriert")
+    list_display = ("vorname", "nachname", "status", "bird", "registriert")
 
     @admin.display(description="First name")
     def vorname(self, obj):

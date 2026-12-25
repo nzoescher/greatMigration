@@ -6,10 +6,6 @@ from vogelparty_app.models import Guest
 import hmac
 
 
-class LoginForm(forms.Form):
-    username = forms.CharField(max_length=65)
-    password = forms.CharField(max_length=65, widget=forms.PasswordInput)
-
 class RegisterForm(UserCreationForm):
     code = forms.CharField(label="Invitation code")
 
@@ -26,4 +22,14 @@ class RegisterForm(UserCreationForm):
 class GuestForm(forms.ModelForm):
     class Meta:
         model = Guest
-        fields = ['zusage', 'vogel']
+        fields = ['status', 'bird']
+
+class UserForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username', 'first_name', 'last_name', 'email']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].disabled = True
+

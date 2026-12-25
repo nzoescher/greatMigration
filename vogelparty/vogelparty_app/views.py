@@ -4,7 +4,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.db.models import Model
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
-from vogelparty_app.forms import RegisterForm, GuestForm
+from vogelparty_app.forms import RegisterForm, GuestForm, UserForm
 from vogelparty_app.models import Guest, ZUSAGE
 from .antwort_fragen_texte import FAQS
 
@@ -62,11 +62,34 @@ def main_page(request):
 
     return render(request, 'mainPage.html', {'guest_form': form})
 
+@login_required(login_url='/')
+def profile(request):
+    guest, _ = Guest.objects.get_or_create(user=request.user)
+
+    if request.method == 'POST':
+        user_form = UserForm(request.POST, instance=request.user)
+        guest_form = GuestForm(request.POST, instance=guest)
+        if user_form.is_valid() and guest_form.is_valid():
+            user_form.save()
+            guest_form.save()
+            return redirect('profile')
+    else:
+        user_form = UserForm(instance=request.user)
+        guest_form = GuestForm(instance=guest)
+
+    return render(request, 'profile.html', {'user_form': user_form, 'guest_form': guest_form})
+
+
 @login_required(login_url="/")
 def faq(request):
     return render(request, 'faq.html', {'faqs': FAQS})
 
 @login_required(login_url="/")
 def lineup(request):
-    guests = Guest.objects.filter(zusage = "ja")
+    guests = Guest.objects.filter(status = "ja")
     return render(request, 'lineup.html', {"guests" : guests})
+
+@login_required(login_url="/")
+def random_generator(request):
+    return render(request, 'random_generator.html')
+
