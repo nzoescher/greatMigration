@@ -7,22 +7,22 @@
     <title>Vogelparty</title>
 
     {% tailwind_css %}
-    <script src="{% static 'vogelparty_app/blaetter_rauszoomen.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/start_story_registration.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/typingEffect.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/formulare.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/blaetter_rauszoomen.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/start_story_registration.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/typingEffect.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/formulare.js' %}" defer></script>
 </head>
 <body>
 
-<img id="background" src="{% static 'vogelparty_app/dschungel_background.webp' %}" alt=""
+<img id="background" src="{% static 'vogelparty_app/img/dschungel_background.webp' %}" alt=""
      class="fixed inset-0 w-full h-full object-cover -z-10">
 
 <div class="h-[200vh]">
     <div class="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
 
         <picture>
-            <source media="(max-width: 767px)" srcset="{% static 'vogelparty_app/Vogelvordergrund_handy.webp' %}">
-            <img id="blaetter" src="{% static 'vogelparty_app/Vogelvordergrund.webp' %}" alt=""
+            <source media="(max-width: 767px)" srcset="{% static 'vogelparty_app/img/Vogelvordergrund_handy.webp' %}">
+            <img id="blaetter" src="{% static 'vogelparty_app/img/Vogelvordergrund.webp' %}" alt=""
                  class="absolute inset-0 w-full h-full object-cover z-10 pointer-events-none">
         </picture>
 
@@ -40,11 +40,11 @@
 
         <div id="astgruppe" class="absolute bottom-0 right-0 w-[50vw] translate-x-[10%] z-20 pointer-events-none
                    max-md:w-[90vw] max-md:bottom-[10%]">
-            <img id="ast" src="{% static 'vogelparty_app/ast.webp' %}" alt="" class="w-full invisible">
-            <img id="toucan_seite" src="{% static 'vogelparty_app/toucan_seite.webp' %}" alt=""
+            <img id="ast" src="{% static 'vogelparty_app/img/ast.webp' %}" alt="" class="w-full invisible">
+            <img id="toucan_seite" src="{% static 'vogelparty_app/img/toucan_seite.webp' %}" alt=""
                  class="absolute bottom-[26%] left-[50%] w-[60%] invisible
                 max-md:scale-150 max-md:origin-bottom">
-            <img id="toucan_vorne" src="{% static 'vogelparty_app/toucan_vorne.webp' %}" alt=""
+            <img id="toucan_vorne" src="{% static 'vogelparty_app/img/toucan_vorne.webp' %}" alt=""
                  class="absolute bottom-[35%] left-[-20%] w-[60%] invisible
                 max-md:scale-150 max-md:origin-bottom">
         </div>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     {% tailwind_css %}
-    <script src="{% static 'vogelparty_app/random_bird_generator.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/random_bird_generator.js' %}" defer></script>
 </head>
 
 <body class="bg-[#f1e8d2] font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d]">
@@ -50,6 +50,7 @@
 
     <img id="birdImage" alt="" class="mb-4 border-4 hidden w-80 h-80 object-cover rounded-xl shadow-lg max-md:w-64 max-md:h-64">
     <p id ="birdText" class="hidden text-lg mx-[20%] "> Das ist ein text über den vogel</p>
+    <p id="birdLink" class=" text-sm"></p>
 
     <button id="button" type="button"
             class="mt-6 px-8 py-3 mb-10 bg-[#0f2a1d] text-[#e9c25a] text-xl font-black uppercase tracking-[0.2em]

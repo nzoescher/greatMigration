@@ -7,11 +7,12 @@
     <title>{% block title %}The Great Migration{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     {% tailwind_css %}
-    <script src="{% static 'vogelparty_app/carousel.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/datum.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/countdown.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/carousel.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/datum.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/countdown.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/briefzaehler.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
 <body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center bg-[#f1e8d2]">
@@ -68,62 +69,107 @@
     {% block content %}
         <section class="relative">
             <button id="pfeilLinks" type="button" aria-label="Previous"
-                    class="text-[#0f2a1d] absolute left-0 top-1/2 -translate-y-1/2 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
+                    class="text-[#0f2a1d] absolute left-0 top-40 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
                 ←
             </button>
 
             <div id="carousel" class="pt-20 text-[#0f2a1d] flex overflow-scroll scrollbar-none
-                            max-md:pt-0">
+                    max-md:pt-0">
 
-                <article class="w-full shrink-0 snap-center transition duration-2000">
-                    <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center text-[#0f2a1d]
-                            max-md:text-5xl">The Great Migration Begins</h1>
-                    <time datetime="2026-12-19"
-                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
+                {% for artikel in artikel_liste %}
+                    <article class="w-full shrink-0 snap-center transition duration-2000">
+                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center text-[#0f2a1d]
+                            max-md:text-5xl">{{ artikel.ueberschrift }}</h1>
+                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold
+                            max-md:text-2xl max-md:px-5 text-center"> {{ artikel.unteruberschrift }}</p>
+                        <time datetime="{{ artikel.erstellt|date:'Y-m-d' }}"
+                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
                              max-md:pt-2 max-md:text-xs">
-                            19 December 2026
-                    </time>
-                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
-                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
-                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
-                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
-                </article>
+                            {{ artikel.erstellt|date:"j F Y" }}
+                        </time>
+                        {% if artikel.einleitung %}
+                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
+                          max-md:text-2xl max-md:px-5">{{ artikel.einleitung }}</p>
+                        {% endif %}
+                        <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
+                          max-md:text-base max-md:px-7">{{ artikel.text|linebreaksbr }}</p>
 
-                <article class="w-full shrink-0 snap-center transition duration-2000">
-                    <h1 class="text-7xl font-bold pt-10 text-center text-[#0f2a1d]
-                            max-md:text-5xl">The Great Migration Begins</h1>
-                    <time datetime="2026-12-19"
-                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
-                             max-md:pt-2 max-md:text-xs">
-                        19 December 2026
-                    </time>
-                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
-                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
-                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
-                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
-                </article>
+                        <section class="px-20 pt-16 pb-10 max-md:px-5">
+                            <div class="h-1 border-t-[3px] border-b border-[#0f2a1d] mb-6"></div>
+                            <p class="text-center text-xs tracking-[0.3em] text-[#2f5d3a]">
+                                THE MAILBAG · {{ artikel.kommentare.all|length }} LETTERS RECEIVED
+                            </p>
+                            <h2 class="font-['Playfair_Display'] text-5xl font-bold text-center text-[#0f2a1d] pt-1
+                                max-md:text-3xl">Letters to the Editor</h2>
+                            <p class="font-['Playfair_Display'] italic text-center text-sm text-[#2f5d3a] pt-2 pb-10">
+                                The editors reserve the right to shorten letters. Pigeons will not be printed.
+                            </p>
 
-                <article class="w-full shrink-0 snap-center transition duration-2000">
-                    <h1 class="text-7xl font-bold pt-10 text-center text-[#0f2a1d]
-                            max-md:text-5xl">The Great Migration Begins</h1>
-                    <time datetime="2026-12-19"
-                          class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
-                             max-md:pt-2 max-md:text-xs">
-                        19 December 2026
-                    </time>
-                    <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
-                          max-md:text-2xl max-md:px-5">Birds from every corner of the jungle confirm: this summer's party will be the biggest flock-together in history.</p>
-                    <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
-                          max-md:text-base max-md:px-7">Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song. Sources close to the toucan report that preparations have been underway for months. Invitations were delivered by carrier swallow, and the guest list is said to be "exclusive, colourful and absolutely pigeon-free". Organisers ask all guests to arrive on time, as the cake will not wait. Neither will the parrots, who have already started rehearsing the birthday song</p>
-                </article>
+                            <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
+                                {% for comment in artikel.kommentare.all %}
+                                    <div class="relative bg-[#f8f1de] border border-[#0f2a1d]/20 p-6 pb-4 transition duration-300
+                                        hover:rotate-0 hover:-translate-y-1 motion-reduce:transition-none
+                                        {% if forloop.counter|divisibleby:2 %}rotate-1{% else %}-rotate-1{% endif %}">
+
+                                        <div class="absolute top-6 right-3 size-16 rounded-full border-dashed border-[1.5px] border-[#2f5d3a]/60
+                                            flex items-center justify-center text-center text-[11px] leading-tight
+                                            tracking-widest text-[#2f5d3a] -rotate-12 uppercase">
+                                            {{ comment.autor.guest.vogel|default:"Guest" }}<br>{{ comment.erstellt|date:"j M" }}
+                                        </div>
+
+                                        <p class="font-['Playfair_Display'] italic text-sm text-[#2f5d3a] pb-2">Dear Editor,</p>
+                                        <p class="font-['Playfair_Display'] text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word
+                                          max-md:text-base">{{ comment.text|linebreaksbr }}</p>
+                                        <p class="font-['Playfair_Display'] italic text-right text-[#e07a2e] pt-4">
+                                            — {{ comment.autor.first_name }}{% if comment.autor.guest.bird %}, {{ comment.autor.guest.bird }}{% endif %}
+                                        </p>
+                                    </div>
+                                {% empty %}
+                                    <p class="col-span-2 text-center italic text-[#2f5d3a] max-md:col-span-1">
+                                        No letters yet. The editors are waiting by the mailbox.
+                                    </p>
+                                {% endfor %}
+                            </div>
+
+                            <form method="post" class="mt-12 border-2 border-dashed border-[#e07a2e] p-6 max-md:p-4">
+                                {% csrf_token %}
+                                <input type="hidden" name="artikel_id" value="{{ artikel.id }}">
+                                <div class="flex justify-between items-start pb-3">
+                                    <div>
+                                        <p class="text-xs tracking-[0.3em] text-[#e07a2e]">PAR AVION · AIR MAIL</p>
+                                        <p class="font-['Playfair_Display'] text-3xl font-bold text-[#0f2a1d] pt-1
+                                              max-md:text-2xl">Write to the Editor</p>
+                                    </div>
+                                    <div class="w-11 h-[52px] border-2 border-dashed border-[#e07a2e] flex items-center justify-center
+                                            text-[#e07a2e] text-xl">✉</div>
+                                </div>
+                                <textarea id="textfeldComment" name="text" maxlength="500" required placeholder="Dear Editor, …"
+                                          class="briefFeld w-full h-32 p-3 bg-[#f8f1de] border border-[#0f2a1d]/40 resize-none
+                                             font-['Playfair_Display'] italic text-[#0f2a1d] placeholder:text-[#2f5d3a]/60
+                                             focus:outline-none focus:border-[#e07a2e]"></textarea>
+                                <div class="flex justify-between items-center pt-3 gap-3 flex-wrap">
+                                    <span id="anzahl" class="briefZaehler text-xs tracking-widest text-[#2f5d3a]">0 / 500</span>
+                                    <button type="submit"
+                                            class="px-6 py-2.5 bg-[#0f2a1d] text-[#f1e8d2] text-xs tracking-[0.15em]
+                                               hover:bg-[#2f5d3a] transition">
+                                        SEND BY CARRIER SWALLOW
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </article>
+                {% empty %}
+                    <p class="w-full text-center italic text-[#2f5d3a] py-20">The presses are still warming up. No articles yet.</p>
+                {% endfor %}
 
             </div>
 
             <button id="pfeilRechts" type="button" aria-label="Next"
-                    class="text-[#0f2a1d] absolute right-0 top-1/2 -translate-y-1/2 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
+                    class="text-[#0f2a1d] absolute right-0 top-40 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
                 max-md:animate-bounce">
                 →
             </button>
+
         </section>
     {% endblock %}
 

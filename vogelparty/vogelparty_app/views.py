@@ -3,9 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.db.models import Model
 from django.http import JsonResponse
-from django.shortcuts import render, redirect
-from vogelparty_app.forms import RegisterForm, GuestForm, UserForm
-from vogelparty_app.models import Guest, ZUSAGE
+from django.shortcuts import render, redirect, get_object_or_404
+from vogelparty_app.forms import RegisterForm, GuestForm, UserForm, CommentForm
+from vogelparty_app.models import Guest, ZUSAGE, Comment, Article
 from .antwort_fragen_texte import FAQS
 
 
@@ -47,20 +47,26 @@ def landing_page(request):
         'guest_form': GuestForm(),
     })
 
-
 @login_required(login_url='/')
 def main_page(request):
-    guest, _ = Guest.objects.get_or_create(user=request.user)
-
     if request.method == 'POST':
-        form = GuestForm(request.POST, instance=guest)
-        if form.is_valid():
-            form.save()
+        artikel = get_object_or_404(Article, id=request.POST.get('artikel_id'))
+        comment_form = CommentForm(request.POST)
+        if comment_form.is_valid():
+            comment = comment_form.save(commit=False)
+            comment.autor = request.user
+            comment.artikel = artikel
+            comment.save()
             return redirect('main_page')
     else:
-        form = GuestForm(instance=guest)
+        comment_form = CommentForm()
 
-    return render(request, 'mainPage.html', {'guest_form': form})
+    artikel_liste = Article.objects.prefetch_related('kommentare__autor__guest')
+
+    return render(request, 'mainPage.html', {
+        'comment_form': comment_form,
+        'artikel_liste': artikel_liste,
+    })
 
 @login_required(login_url='/')
 def profile(request):

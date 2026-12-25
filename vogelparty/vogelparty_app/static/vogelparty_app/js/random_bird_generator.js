@@ -2,10 +2,11 @@ const birdbutton = document.getElementById("button");
 const birdHeader = document.getElementById("birdHeader")
 const birdImage = document.getElementById("birdImage")
 const birdText = document.getElementById("birdText")
+const birdLink = document.getElementById("birdLink")
 
 let voegel = [];
 
-fetch('/static/vogelparty_app/voegel.json')
+fetch('/static/vogelparty_app/data/voegel.json')
     .then(response => {
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);
@@ -28,5 +29,7 @@ birdbutton.addEventListener("click", () => {
     birdImage.classList.remove("hidden");
     birdText.textContent = vogel.text;
     birdText.classList.remove("hidden");
+    birdLink.textContent=vogel.link;
+    birdLink.classList.remove("hidden");
 
 });

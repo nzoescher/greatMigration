@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     {% tailwind_css %}
-    <script src="{% static 'vogelparty_app/carousel.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/datum.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/carousel.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/datum.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
 <body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-[#f1e8d2] bg-cover bg-fixed bg-center">
@@ -24,10 +24,29 @@
         <p class="text-right max-md:text-xs">0.217€</p>
     </header>
 {% include 'navbar.html' %}
+
+    <div id="uberschriftHeader" class="pt-[3%] flex justify-center items-center">
+        <div class="relative">
+            <h2 class="text-5xl">Line-Up</h2>
+            <img src="{% static '' %}" alt=""
+                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
+                    max-md:scale-120 max-md:right-[-20%] max-md:top-[-20%]">
+        </div>
+    </div>
+
+    <hr class="mt-4 w-1/3 mx-auto max-md:w-4/5">
+
+    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
+        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+            The Line-Up is in. These are the birds who have confirmed they'll be spreading their wings for the party of the year.
+
+            Find yourself, admire the competition, and start planning your entrance. If two of you have chosen the same bird, we suggest settling it peacefully before the night. Or not. The toucan does love a good duel.
+        </p>
+    </div>
 </div>
 
 <div class=" min-h-screen bg-[#f1e8d2]">
-    <div class=" mb-[2%] relative h-screen bg-contain bg-no-repeat bg-center " style="background-image: url('{% static 'vogelparty_app/background_lineup.webp' %}')">
+    <div class=" mb-[2%] relative h-screen bg-contain bg-no-repeat bg-center " style="background-image: url('{% static 'vogelparty_app/img/background_lineup.webp' %}')">
         <div id="lineupContainer" class="absolute w-[30%] h-[30%] top-1/2 -translate-y-1/3 left-1/2 -translate-x-1/2 max-md:w-[80%] max-md:pt-[2%] max-md:text-sm">
             <p class="font-bold text-center">
                 {% for guest in guests %}

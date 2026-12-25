@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from vogelparty_app.models import Guest, Bird
+from vogelparty_app.models import Guest, Bird, Comment, Article
 
 
 @admin.register(Guest)
@@ -19,4 +19,10 @@ class GuestAdmin(admin.ModelAdmin):
     def registriert(self, obj):
         return obj.user.date_joined
 
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ("artikel", "autor", "text", "erstellt")
+
+
 admin.site.register(Bird)
+admin.site.register(Article)
