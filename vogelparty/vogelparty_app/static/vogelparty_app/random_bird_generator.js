@@ -1,6 +1,7 @@
 const birdbutton = document.getElementById("button");
 const birdHeader = document.getElementById("birdHeader")
 const birdImage = document.getElementById("birdImage")
+const birdText = document.getElementById("birdText")
 
 let voegel = [];
 
@@ -25,6 +26,7 @@ birdbutton.addEventListener("click", () => {
     birdImage.src = vogel.bild;
     birdImage.alt = vogel.titel;
     birdImage.classList.remove("hidden");
-
+    birdText.textContent = vogel.text;
+    birdText.classList.remove("hidden");
 
 });

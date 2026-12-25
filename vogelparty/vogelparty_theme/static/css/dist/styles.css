@@ -9,6 +9,7 @@
     --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-600: oklch(57.7% 0.245 27.325);
     --color-orange-300: oklch(83.7% 0.128 66.29);
     --color-amber-50: oklch(98.7% 0.022 95.277);
     --color-amber-100: oklch(96.2% 0.059 95.617);
@@ -429,6 +430,9 @@
       max-width: 96rem;
     }
   }
+  .mx-50 {
+    margin-inline: calc(var(--spacing) * 50);
+  }
   .mx-\[3\%\] {
     margin-inline: 3%;
   }
@@ -437,6 +441,12 @@
   }
   .mx-\[20\%\] {
     margin-inline: 20%;
+  }
+  .mx-\[30\%\] {
+    margin-inline: 30%;
+  }
+  .mx-\[50\%\] {
+    margin-inline: 50%;
   }
   .mx-auto {
     margin-inline: auto;
@@ -1017,14 +1027,8 @@
   .pt-\[3\%\] {
     padding-top: 3%;
   }
-  .pb-3 {
-    padding-bottom: calc(var(--spacing) * 3);
-  }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
-  }
-  .pb-10 {
-    padding-bottom: calc(var(--spacing) * 10);
   }
   .text-center {
     text-align: center;
@@ -1193,6 +1197,9 @@
   }
   .text-orange-300 {
     color: var(--color-orange-300);
+  }
+  .text-red-600 {
+    color: var(--color-red-600);
   }
   .uppercase {
     text-transform: uppercase;
