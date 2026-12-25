@@ -69,7 +69,7 @@
     {% block content %}
         <section class="relative">
             <button id="pfeilLinks" type="button" aria-label="Previous"
-                    class="text-[#0f2a1d] absolute left-0 top-40 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
+                    class="text-[#0f2a1d] absolute left-0 top-60 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
                 ←
             </button>
 
@@ -78,20 +78,20 @@
 
                 {% for artikel in artikel_liste %}
                     <article class="w-full shrink-0 snap-center transition duration-2000">
-                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center text-[#0f2a1d]
+                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center bg-[#f8f1de] text-[#0f2a1d]
                             max-md:text-5xl">{{ artikel.ueberschrift }}</h1>
-                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold
+                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold bg-[#f8f1de]
                             max-md:text-2xl max-md:px-5 text-center"> {{ artikel.unteruberschrift }}</p>
                         <time datetime="{{ artikel.erstellt|date:'Y-m-d' }}"
-                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a]
+                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a] bg-[#f8f1de]
                              max-md:pt-2 max-md:text-xs">
                             {{ artikel.erstellt|date:"j F Y" }}
                         </time>
                         {% if artikel.einleitung %}
-                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold
+                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold bg-[#f8f1de]
                           max-md:text-2xl max-md:px-5">{{ artikel.einleitung }}</p>
                         {% endif %}
-                        <p class="text-xl px-20 pt-10 wrap-break-word text-[#0f2a1d]
+                        <p class="text-xl px-20 pb-10 pt-10 wrap-break-word text-[#0f2a1d] bg-[#f8f1de]
                           max-md:text-base max-md:px-7">{{ artikel.text|linebreaksbr }}</p>
 
                         <section class="px-20 pt-16 pb-10 max-md:px-5">
@@ -165,7 +165,7 @@
             </div>
 
             <button id="pfeilRechts" type="button" aria-label="Next"
-                    class="text-[#0f2a1d] absolute right-0 top-40 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
+                    class="text-[#0f2a1d] absolute right-0 top-60 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
                 max-md:animate-bounce">
                 →
             </button>
