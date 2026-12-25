@@ -22,7 +22,10 @@ class RegisterForm(UserCreationForm):
 class GuestForm(forms.ModelForm):
     class Meta:
         model = Guest
-        fields = ['status', 'bird']
+        fields = ['status', 'bird', 'about_me']
+        widgets = {
+            'about_me': forms.Textarea(attrs={'rows': 5}),
+        }
 
 class UserForm(forms.ModelForm):
     class Meta:

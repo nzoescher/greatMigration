@@ -56,15 +56,18 @@
         {% endfor %}
 
         {% for field in guest_form %}
-            <div class="col-span-1 max-md:col-span-2
-        [&_select]:w-full [&_select]:bg-white [&_select]:border-2 [&_select]:border-[#0f2a1d] [&_select]:rounded-full [&_select]:px-4 [&_select]:py-1.5
-        [&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-[#e9c25a] [&_select]:cursor-pointer
-        [&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
-        [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
-        [&_select]:text-[#0f2a1d] [&_select]:[color-scheme:light]
-        [&_option]:bg-white [&_option]:text-[#0f2a1d]
-        [&_select]:hover:bg-[#e9c25a]/20
-        [&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
+            <div class="{% if field.name == 'about_me' %}col-span-2{% else %}col-span-1 max-md:col-span-2{% endif %}
+[&_select]:w-full [&_select]:bg-white [&_select]:border-2 [&_select]:border-[#0f2a1d] [&_select]:rounded-full [&_select]:px-4 [&_select]:py-1.5
+[&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-[#e9c25a] [&_select]:cursor-pointer
+[&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
+[&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
+[&_textarea]:w-full [&_textarea]:h-36 [&_textarea]:bg-white [&_textarea]:border-2 [&_textarea]:border-[#0f2a1d] [&_textarea]:rounded-2xl
+[&_textarea]:px-4 [&_textarea]:py-3 [&_textarea]:resize-none [&_textarea]:text-[#0f2a1d]
+[&_textarea]:outline-none [&_textarea]:focus:ring-4 [&_textarea]:focus:ring-[#e9c25a]
+[&_select]:text-[#0f2a1d] [&_select]:[color-scheme:light]
+[&_option]:bg-white [&_option]:text-[#0f2a1d]
+[&_select]:hover:bg-[#e9c25a]/20
+[&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
                 <label for="{{ field.id_for_label }}" class="block font-bold text-xs uppercase tracking-wider text-[#2f5d3a] mb-1 px-4">{{ field.label }}</label>
                 {{ field }}
                 {{ field.errors }}

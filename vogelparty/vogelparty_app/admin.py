@@ -1,11 +1,10 @@
 from django.contrib import admin
-
 from vogelparty_app.models import Guest, Bird, Comment, Article
 
 
 @admin.register(Guest)
 class GuestAdmin(admin.ModelAdmin):
-    list_display = ("vorname", "nachname", "status", "bird", "registriert")
+    list_display = ("vorname", "nachname", "status", "bird", "registriert", "about_me")
 
     @admin.display(description="First name")
     def vorname(self, obj):
