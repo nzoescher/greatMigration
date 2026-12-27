@@ -42,7 +42,7 @@ for i in range(len(scientificList)):
 
     sleep(0.2)
 
-with open("vogelparty/vogelparty_app/static/vogelparty_app/voegel.json", "w", encoding="utf-8") as datei:
+with open("vogelparty/vogelparty_app/static/vogelparty_app/data/voegel.json", "w", encoding="utf-8") as datei:
     json.dump(voegelListe, datei, ensure_ascii=False, indent=2)
 
 

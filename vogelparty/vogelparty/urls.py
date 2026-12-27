@@ -11,4 +11,5 @@ urlpatterns = [
     path("lineup/", views.lineup, name="lineup"),
     path("profile/", views.profile, name="profile"),
     path("random-generator/", views.random_generator, name="random_generator"),
+    path("info/", views.info, name="info")
 ]

@@ -99,3 +99,6 @@ def lineup(request):
 def random_generator(request):
     return render(request, 'random_generator.html')
 
+@login_required(login_url="/")
+def info(request):
+    return render(request, 'info.html')

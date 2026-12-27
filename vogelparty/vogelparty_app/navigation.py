@@ -3,7 +3,8 @@ NAV_EINTRAEGE = [
     ('faq', 'FAQ'),
     ("lineup", "Line-Up"),
     ("profile","profile"),
-    ("random_generator","Birdinator")
+    ("random_generator","Birdinator"),
+    ("info","Info")
 ]
 
 def navigation(request):

@@ -78,20 +78,20 @@
 
                 {% for artikel in artikel_liste %}
                     <article class="w-full shrink-0 snap-center transition duration-2000">
-                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center bg-[#f8f1de] text-[#0f2a1d]
+                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center bg-amber-50 text-[#0f2a1d]
                             max-md:text-5xl">{{ artikel.ueberschrift }}</h1>
-                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold bg-[#f8f1de]
+                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold bg-amber-50
                             max-md:text-2xl max-md:px-5 text-center"> {{ artikel.unteruberschrift }}</p>
                         <time datetime="{{ artikel.erstellt|date:'Y-m-d' }}"
-                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a] bg-[#f8f1de]
+                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a] bg-amber-50
                              max-md:pt-2 max-md:text-xs">
                             {{ artikel.erstellt|date:"j F Y" }}
                         </time>
                         {% if artikel.einleitung %}
-                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold bg-[#f8f1de]
+                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold bg-amber-50
                           max-md:text-2xl max-md:px-5">{{ artikel.einleitung }}</p>
                         {% endif %}
-                        <p class="text-xl px-20 pb-10 pt-10 wrap-break-word text-[#0f2a1d] bg-[#f8f1de]
+                        <p class="text-xl px-20 pb-10 pt-10 wrap-break-word text-[#0f2a1d] bg-amber-50
                           max-md:text-base max-md:px-7">{{ artikel.text|linebreaksbr }}</p>
 
                         <section class="px-20 pt-16 pb-10 max-md:px-5">
