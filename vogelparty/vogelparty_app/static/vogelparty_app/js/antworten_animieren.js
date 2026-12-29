@@ -17,11 +17,6 @@ for (const frage of fragen_container) {
 
 
 
-
-
-
-
-
     })
 }
 

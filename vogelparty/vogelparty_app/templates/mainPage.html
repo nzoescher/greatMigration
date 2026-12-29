@@ -13,6 +13,7 @@
     <script src="{% static 'vogelparty_app/js/datum.js' %}" defer></script>
     <script src="{% static 'vogelparty_app/js/countdown.js' %}" defer></script>
     <script src="{% static 'vogelparty_app/js/briefzaehler.js' %}" defer></script>
+    <script src="{% static 'vogelparty_app/js/editComment.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
 <body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center bg-[#f1e8d2]">
@@ -77,7 +78,7 @@
                     max-md:pt-0">
 
                 {% for artikel in artikel_liste %}
-                    <article class="w-full shrink-0 snap-center transition duration-2000">
+                    <article class="article w-full shrink-0 snap-center transition duration-2000">
                         <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center bg-amber-50 text-[#0f2a1d]
                             max-md:text-5xl">{{ artikel.ueberschrift }}</h1>
                         <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold bg-amber-50
@@ -107,23 +108,53 @@
 
                             <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
                                 {% for comment in artikel.kommentare.all %}
-                                    <div class="relative bg-[#f8f1de] border border-[#0f2a1d]/20 p-6 pb-4 transition duration-300
+                                    <div class="kommentarContainer relative bg-[#f8f1de] border border-[#0f2a1d]/20 p-6 pb-4 transition duration-300
                                         hover:rotate-0 hover:-translate-y-1 motion-reduce:transition-none
                                         {% if forloop.counter|divisibleby:2 %}rotate-1{% else %}-rotate-1{% endif %}">
 
                                         <div class="absolute top-6 right-3 size-16 rounded-full border-dashed border-[1.5px] border-[#2f5d3a]/60
                                             flex items-center justify-center text-center text-[11px] leading-tight
                                             tracking-widest text-[#2f5d3a] -rotate-12 uppercase">
-                                            {{ comment.autor.guest.vogel|default:"Guest" }}<br>{{ comment.erstellt|date:"j M" }}
+                                            {{ comment.autor.guest.bird|default:"Guest" }}<br>{{ comment.erstellt|date:"j M" }}
                                         </div>
 
+
                                         <p class="font-['Playfair_Display'] italic text-sm text-[#2f5d3a] pb-2">Dear Editor,</p>
-                                        <p class="font-['Playfair_Display'] text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word
+
+                                        <p class="commentTextArea font-['Playfair_Display'] text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word
                                           max-md:text-base">{{ comment.text|linebreaksbr }}</p>
+
                                         <p class="font-['Playfair_Display'] italic text-right text-[#e07a2e] pt-4">
                                             — {{ comment.autor.first_name }}{% if comment.autor.guest.bird %}, {{ comment.autor.guest.bird }}{% endif %}
                                         </p>
+
+                                            {% if comment.autor == request.user %}
+                                            <form method="post" action="{%  url "delete_comment" comment.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="retractButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                    Retract letter
+                                                </button>
+                                            </form>
+                                            {% endif %}
+
+                                            {% if comment.autor == request.user %}
+
+                                            <button type="button" class=" editCommentButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                edit letter
+                                            </button>
+                                            <form method="post" action="{% url "edit_comment" comment.id%}">
+                                                {% csrf_token %}
+                                                <textarea name="text" class="commentTextAreaNew hidden text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word max-md:text-base">
+                                                {{comment.text|linebreaksbr}}
+                                                </textarea>
+                                            <button type="submit" class="saveEditButton hidden text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                Save changes
+                                            </button>
+
+                                            </form>
+                                            {% endif %}
                                     </div>
+
                                 {% empty %}
                                     <p class="col-span-2 text-center italic text-[#2f5d3a] max-md:col-span-1">
                                         No letters yet. The editors are waiting by the mailbox.

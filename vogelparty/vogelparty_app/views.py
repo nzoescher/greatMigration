@@ -1,11 +1,10 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.db.models import Model
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from vogelparty_app.forms import RegisterForm, GuestForm, UserForm, CommentForm
-from vogelparty_app.models import Guest, ZUSAGE, Comment, Article
+from vogelparty_app.models import Guest, Article, Comment
 from .antwort_fragen_texte import FAQS
 
 
@@ -84,6 +83,23 @@ def profile(request):
         guest_form = GuestForm(instance=guest)
 
     return render(request, 'profile.html', {'user_form': user_form, 'guest_form': guest_form})
+
+
+@login_required(login_url="/")
+def delete_comment(request, comment_id):
+    if request.method == "POST":
+        comment = get_object_or_404(Comment, id=comment_id, autor=request.user)
+        comment.delete()
+    return redirect('main_page')
+
+@login_required(login_url='/')
+def edit_comment(request, comment_id):
+    if request.method == 'POST':
+        comment = get_object_or_404(Comment, id=comment_id, autor=request.user)
+        comment_form = CommentForm(request.POST, instance=comment)
+        if comment_form.is_valid():
+            comment_form.save()
+    return redirect('main_page')
 
 
 @login_required(login_url="/")

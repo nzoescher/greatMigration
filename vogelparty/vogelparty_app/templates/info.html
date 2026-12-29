@@ -40,80 +40,217 @@
         </p>
     </div>
 
-    <div id="InfoContainer" class="">
-        <div class="pt-5">
-            <div class="max-w-xl mx-auto px-4">
-                <div class="grid grid-cols-4 gap-4 text-center max-md:gap-2">
+    <div id="infowrapper" class="grid grid-cols-[minmax(0,1fr)] mx-20 bg-[#f1e8d2] max-md:mx-2">
+        <div id="firstRow" class="p-5 mx-10 mt-20 gap-5 flex items-center justify-start border border-dashed border-[#0f2a1d]/40 bg-[#f8f1de] hover:scale-105 transition duration-500">
+        <div class="border border-dashed border-[#e07a2e]/60 bg-[#f1e8d2] w-50 aspect-3/4 shrink-0 overflow-hidden">
+            <img src="{% static 'vogelparty_app/img/carmen_liegend.webp' %}" alt="Carmen lying down and smiling" class="w-full h-full object-cover sepia-80">
+        </div>
+            <div class="p-10 flex flex-col justify-center text-[#0f2a1d]">
+                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">01 · The birthday bird</p>
+                <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Why is there a party?</h2>
+                <hr class="text-[#e07a2e]">
+                <p class="text-lg mt-4 text-[#2f5d3a]">Thirty years ago, two lovebirds danced a little too well. The result is turning 30.</p>
+            </div>
+        </div>
 
-                    <div class="text-center border-b-4 border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                             class="size-7 mx-auto text-[#e07a2e]">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
-                        </svg>
-                        <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">When</p>
-                        <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">12 July</p>
-                    </div>
+        <div id="secondRow" class="p-5 mx-10 mt-20 gap-5 flex justify-start border border-dashed border-[#0f2a1d]/40 bg-[#f8f1de]
+                              hover:scale-105 transition duration-500">
 
-                    <div class="text-center border-b-4 border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                             class="size-7 mx-auto text-[#e07a2e]">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
-                        </svg>
-                        <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">When</p>
-                        <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">12 July</p>
-                    </div>
+            <div class="p-10 flex flex-col justify-center text-[#0f2a1d]">
+                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">02 · Thirty years</p>
+                <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Three decades of flying high</h2>
+                <hr class="text-[#e07a2e]">
+                <p class="text-lg mt-4 text-[#2f5d3a]">Born in 1997, she has spent thirty years outshining every other bird. Time to celebrate.</p>
+            </div>
 
-                    <div class="text-center border-b-4 border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                             class="size-7 mx-auto text-[#e07a2e]">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
-                        </svg>
-                        <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">When</p>
-                        <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">12 July</p>
-                    </div>
+            <div class="border border-dashed border-[#e07a2e]/60 bg-[#f1e8d2] w-50 aspect-3/4 shrink-0 overflow-hidden">
+                <img src="{% static 'vogelparty_app/img/carmen_regenschirm.webp' %}" alt="Carmen lying down and smiling" class="w-full h-full object-cover sepia-80 scale-150">
+            </div>
+        </div>
 
-                    <div class="text-center border-b-4 border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                             class="size-7 mx-auto text-[#e07a2e]">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
-                        </svg>
-                        <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">When</p>
-                        <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">12 July</p>
+        <div id="thirdRow" class="p-5 mx-10 mt-20 min-w-0 border border-dashed border-[#0f2a1d]/40 bg-[#f8f1de] hover:scale-105 transition duration-500">
+            <div class="flex flex-col items-center pb-5 ">
+                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">03 · The places</p>
+                <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Where the flock gathers</h2>
+                <hr class="w-1/3 text-[#e07a2e]">
+            </div>
+
+            <div id="placesContainer" class="grid grid-flow-col auto-cols-[250px] gap-4 overflow-x-auto w-full min-w-0
+                                         snap-x snap-mandatory max-md:auto-cols-[80%] scrollbar-none">
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/muenchen_postcard.webp' %}" alt="Old postcard of Munich" class="w-full h-full object-cover sepia">
                     </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Munich</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/albufeira.webp' %}" alt="Albufeira on the Portuguese coast" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Albufeira</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/stjohann.webp' %}" alt="St. Johann" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">St. Johann</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/wien.webp' %}" alt="Vienna" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Vienna</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/stockholm.webp' %}" alt="Stockholm" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Stockholm</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/lund.webp' %}" alt="Lund" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Lund</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/gbg.webp' %}" alt="Gothenburg" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Gothenburg</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/hakuba.webp' %}" alt="Hakuba in the Japanese Alps" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Japan</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border border-[#e07a2e]/60 bg-[#f1e8d2] p-4 flex flex-col">
+                    <div class="w-full h-40 overflow-hidden rounded-md">
+                        <img src="{% static 'vogelparty_app/img/island.webp' %}" alt="Iceland" class="w-full h-full object-cover sepia">
+                    </div>
+                    <p class="text-sm uppercase text-[#e07a2e] mt-2">The easy</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Iceland</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5">Keine Ahnung was ich hier reinschreiben soll</p>
+                </div>
+
+                <div class="snap-start rounded-lg border-2 border-[#e9c25a] bg-[#0f2a1d] p-4 flex flex-col">
+                    <div class="w-full h-40 rounded-md border-2 border-dashed border-[#e9c25a]/60 flex items-center justify-center">
+                        <span class="font-['Playfair_Display'] text-7xl font-bold text-[#e9c25a]" aria-hidden="true">?</span>
+                    </div>
+                    <p class="text-sm uppercase text-[#e9c25a] mt-2">Next stop</p>
+                    <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#f1e8d2] pb-2">Where next?</h2>
+                    <hr class="w-1/3 text-[#e07a2e]">
+                    <p class="mt-5 text-[#f1e8d2]/80">The migration is far from over. The sky is not the limit. Pigeons are.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="fourthRow" class="p-5 mx-10 mt-20 min-w-0 border border-dashed border-[#0f2a1d]/40 bg-[#f8f1de] hover:scale-105 transition duration-500">
+            <div class="flex flex-col items-center pb-5 ">
+                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">04 · The Facts</p>
+                <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">The Great Gathering</h2>
+                <hr class="w-1/3 text-[#e07a2e]">
+            </div>
+
+                <div class="pt-5">
+                        <div class="grid grid-cols-4 gap-4 text-center max-md:gap-2">
+
+                            <div class="text-center border-b-4 border-t  border-x border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                     class="size-7 mx-auto text-[#e07a2e]">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                                </svg>
+                                <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">When</p>
+                                <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">12 July</p>
+                            </div>
+
+                            <div class="text-center border-b-4 border-t  border-x border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                     class="size-7 mx-auto text-[#e07a2e]">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                                </svg>
+                                <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">Where</p>
+                                <p class="font-['Playfair_Display'] text-lg font-black text-[#0f2a1d] max-md:text-xl">Gröningen, Tylösand</p>
+                            </div>
+
+                            <div class="text-center border-b-4 border-t  border-x border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                     class="size-7 mx-auto text-[#e07a2e]">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                                </svg>
+                                <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">Dresscode</p>
+                                <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">Bird</p>
+                            </div>
+
+                            <div class="text-center border-b-4 border-t  border-x border-[#e07a2e] rounded-xl py-5 px-2 shadow-lg bg-[#f8f1de] max-md:py-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                     class="size-7 mx-auto text-[#e07a2e]">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                                </svg>
+                                <p class="mt-2 text-xs uppercase tracking-[0.25em] text-[#2f5d3a] max-md:text-[10px] max-md:tracking-widest">RSVP by</p>
+                                <p class="font-['Playfair_Display'] text-2xl font-black text-[#0f2a1d] max-md:text-xl">1 July</p>
+                            </div>
+                        </div>
+                </div>
+        </div>
+
+        <div id="fifthRow" class="p-5 mx-10 mt-20 gap-5 flex items-center justify-start border border-dashed border-[#0f2a1d]/40 bg-[#f8f1de] hover:scale-105 transition duration-500">
+            <div class="border border-dashed border-[#e07a2e]/60 bg-[#f1e8d2] w-50 aspect-3/4 shrink-0 overflow-hidden">
+                <img src="{% static 'vogelparty_app/img/carmen_liegend.webp' %}" alt="Carmen lying down and smiling" class="w-full h-full object-cover sepia-80">
+            </div>
+            <div class="p-10 flex flex-col justify-center text-[#0f2a1d]">
+                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">05 · The Flock</p>
+                <h2 class="text-3xl font-bold font-['Playfair_Display'] text-[#0f2a1d] pb-2">Are you part of it?</h2>
+                <hr class="text-[#e07a2e]">
+                <p class="text-lg mt-4 text-[#2f5d3a]">Thirty years, 300 countries and countless adventures have led to this moment. Now the only thing missing is you. All you need to do is add your name to the guest list, choose your bird and get ready for take-off..</p>
+                <div class="text-center mt-10">
+                    <a href="{% url 'profile' %}"
+                       class="group inline-flex items-center gap-3 px-8 py-3.5 bg-[#e07a2e] text-[#0f2a1d]
+              text-sm font-bold uppercase tracking-[0.2em] border-2 border-[#0f2a1d]
+              shadow-[4px_4px_0_#0f2a1d] transition duration-200
+              hover:bg-[#e9c25a] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0f2a1d]
+              active:translate-x-1 active:translate-y-1 active:shadow-none">
+                        Choose your bird
+                        <span class="transition duration-200 group-hover:translate-x-1">→</span>
+                    </a>
                 </div>
             </div>
         </div>
-
-    </div>
-
-    <div id="infowrapper" class="grid grid-rows-3 justify-center mx-20 ">
-        <div id ="firstRow" class="mx-10 mt-20 gap-5 flex justify-items-start bg-amber-50">
-            <div id="bild" class="border border-dashed h-50 w-100">
-
-            </div>
-
-            <div id="text" class="p-10 flex flex-col justify-center">
-                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">01 · The birthday bird</p>
-                <h1 class="text-3xl font-bold font-['Playfair_Display']">Why is there a party?</h1>
-                <p class="text-lg font-['Old_Standard_TT'] mt-4">We are celebrating 30 Years of Carmen Zöscher</p>
-            </div>
-        </div>
-
-        <div id ="secondRow" class="mx-10 mt-20 gap-5 flex justify-items-start bg-amber-50">
-            <div id="text" class="p-10 flex flex-col justify-center">
-                <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">02 · The birthday bird</p>
-                <h1 class="text-3xl font-bold font-['Playfair_Display']">Why is there a party?</h1>
-                <p class="text-lg font-['Old_Standard_TT'] mt-4">We are celebrating 30 Years of Carmen Zöscher</p>
-            </div>
-
-            <div id="bild" class="border border-dashed h-50 w-100">
-
-            </div>
-
-
-        </div>
-
-
     </div>
 </div>
 </body>
