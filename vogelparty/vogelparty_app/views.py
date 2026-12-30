@@ -9,6 +9,9 @@ from .antwort_fragen_texte import FAQS
 
 
 def landing_page(request):
+    if request.user.is_authenticated:
+        return redirect("main_page")
+
     if request.method == 'POST':
         aktion = request.POST.get('aktion')
 

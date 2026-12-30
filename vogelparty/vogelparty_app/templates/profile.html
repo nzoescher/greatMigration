@@ -7,7 +7,7 @@
     <title>The Great Migration - Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     {% tailwind_css %}
 </head>
 
@@ -15,71 +15,106 @@
 
 <div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
 
-    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
-                max-md:p-2 max-md:h-[8vh]">
-        <p class="text-left max-md:text-xs">Est. 1997</p>
-        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
-        <p class="text-right max-md:text-xs">0.217€</p>
-    </header>
+    {% include 'mainHeader.html' %}
     {% include 'navbar.html' %}
 
-    <div id="uberschriftHeader" class="pt-[3%] flex justify-center items-center max-md:pt-[5%]">
-        <div class="relative">
-            <h2 class="text-5xl">Profile</h2>
-            <img src="{% static '' %}" alt=""
-                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
-                    max-md:scale-120 max-md:right-[-20%] max-md:top-[-20%]">
+    <!-- Seitenkopf -->
+    <div class="pt-16 text-center max-md:pt-10 max-md:px-4">
+        <p class="text-xs tracking-[0.35em] uppercase text-[#e07a2e]">Passport office</p>
+        <h2 class="font-['Playfair_Display'] text-6xl font-black pt-2 max-md:text-4xl">Your Profile</h2>
+        <div class="flex items-center justify-center gap-3 pt-5">
+            <span class="w-16 border-t border-[#0f2a1d]/40"></span>
+            <span class="text-[#e07a2e] text-sm tracking-[0.4em]">✦ ✦ ✦</span>
+            <span class="w-16 border-t border-[#0f2a1d]/40"></span>
         </div>
-    </div>
-
-    <hr class="mt-4 w-1/3 mx-auto max-md:w-4/5">
-
-    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
-        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
-            You changed your mind about coming? Did you change your identity? Here you can change your details which will
-            most definitely not be used against you.
+        <p class="max-w-2xl mx-auto pt-6 text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+            You changed your mind about coming? Did you change your identity?
+        </p>
+        <p class="max-w-2xl mx-auto pt-3 text-sm italic text-[#2f5d3a]/80">
+            Here you can change your details, which will most definitely not be used against you.
         </p>
     </div>
 
-    <form method="post" class="grid grid-cols-2 gap-x-3 gap-y-3 max-w-xl mx-auto mt-10 max-md:px-2">
-        {% csrf_token %}
+    <!-- Vogelpass -->
+    <div class="max-w-2xl mx-auto pt-14 pb-10 max-md:pt-10 max-md:px-2">
+        <form method="post"
+              class="relative bg-[#f8f1de] border border-dashed border-[#0f2a1d]/40 shadow-[6px_6px_0_#0f2a1d1a] px-10 py-8
+                     max-md:px-4 max-md:py-6
 
-        {% for field in user_form %}
-            <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-span-1{% else %}col-span-2{% endif %}
-                [&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
-                [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
-                [&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
-                <label for="{{ field.id_for_label }}" class="block font-bold text-xs uppercase tracking-wider text-[#2f5d3a] mb-1 px-4">{{ field.label }}</label>
-                {{ field }}
-                {{ field.errors }}
+                     [&_input]:w-full [&_input]:bg-[#f1e8d2] [&_input]:border-b-2 [&_input]:border-[#0f2a1d]/50
+                     [&_input]:px-3 [&_input]:py-2 [&_input]:text-lg [&_input]:font-['Playfair_Display']
+                     [&_input]:outline-none [&_input]:transition [&_input]:focus:border-[#e07a2e] [&_input]:focus:bg-[#f8f1de]
+                     [&_input:disabled]:bg-transparent [&_input:disabled]:border-dashed [&_input:disabled]:text-[#2f5d3a]/70
+                     [&_input:disabled]:cursor-not-allowed
+
+                     [&_select]:w-full [&_select]:bg-[#f1e8d2] [&_select]:border-b-2 [&_select]:border-[#0f2a1d]/50
+                     [&_select]:px-3 [&_select]:py-2 [&_select]:text-lg [&_select]:font-['Playfair_Display']
+                     [&_select]:text-[#0f2a1d] [&_select]:[color-scheme:light] [&_select]:cursor-pointer
+                     [&_select]:outline-none [&_select]:transition [&_select]:focus:border-[#e07a2e]
+                     [&_option]:bg-[#f8f1de] [&_option]:text-[#0f2a1d]
+
+                     [&_textarea]:w-full [&_textarea]:h-36 [&_textarea]:bg-[#f1e8d2] [&_textarea]:border [&_textarea]:border-[#0f2a1d]/40
+                     [&_textarea]:px-3 [&_textarea]:py-2 [&_textarea]:resize-none [&_textarea]:font-['Playfair_Display']
+                     [&_textarea]:text-[#0f2a1d] [&_textarea]:outline-none [&_textarea]:focus:border-[#e07a2e]
+
+                     [&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:pt-1">
+            {% csrf_token %}
+
+            <div class="flex justify-between items-center pb-4 mb-6 border-b-2 border-[#0f2a1d]
+                        text-xs tracking-[0.3em] uppercase text-[#2f5d3a]">
+                <span>Bird passport</span>
+                <span class="text-[#e07a2e]">No. {{ request.user.id|stringformat:"04d" }}</span>
             </div>
-        {% endfor %}
 
-        {% for field in guest_form %}
-            <div class="{% if field.name == 'about_me' %}col-span-2{% else %}col-span-1 max-md:col-span-2{% endif %}
-[&_select]:w-full [&_select]:bg-white [&_select]:border-2 [&_select]:border-[#0f2a1d] [&_select]:rounded-full [&_select]:px-4 [&_select]:py-1.5
-[&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-[#e9c25a] [&_select]:cursor-pointer
-[&_input]:w-full [&_input]:bg-white [&_input]:border-2 [&_input]:border-[#0f2a1d] [&_input]:rounded-full [&_input]:px-4 [&_input]:py-1.5
-[&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-[#e9c25a]
-[&_textarea]:w-full [&_textarea]:h-36 [&_textarea]:bg-white [&_textarea]:border-2 [&_textarea]:border-[#0f2a1d] [&_textarea]:rounded-2xl
-[&_textarea]:px-4 [&_textarea]:py-3 [&_textarea]:resize-none [&_textarea]:text-[#0f2a1d]
-[&_textarea]:outline-none [&_textarea]:focus:ring-4 [&_textarea]:focus:ring-[#e9c25a]
-[&_select]:text-[#0f2a1d] [&_select]:[color-scheme:light]
-[&_option]:bg-white [&_option]:text-[#0f2a1d]
-[&_select]:hover:bg-[#e9c25a]/20
-[&_.errorlist]:text-xs [&_.errorlist]:text-[#e07a2e] [&_.errorlist]:mt-1 [&_.errorlist]:px-4">
-                <label for="{{ field.id_for_label }}" class="block font-bold text-xs uppercase tracking-wider text-[#2f5d3a] mb-1 px-4">{{ field.label }}</label>
-                {{ field }}
-                {{ field.errors }}
+            <!-- Persönliche Daten -->
+            <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e] pb-3">01 · Personal details</p>
+            <div class="grid grid-cols-2 gap-x-5 gap-y-5 max-md:gap-x-3">
+                {% for field in user_form %}
+                    <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-span-1{% else %}col-span-2{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="block text-xs uppercase tracking-[0.2em] text-[#2f5d3a] pb-1">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
             </div>
-        {% endfor %}
 
-        <button type="submit" class="col-span-2 mt-2 bg-[#0f2a1d] text-[#e9c25a] font-black py-2.5 rounded-full cursor-pointer transition hover:scale-105">
-            Save changes
-        </button>
-    </form>
+            <div class="flex items-center gap-4 py-8">
+                <span class="flex-1 border-t border-dashed border-[#0f2a1d]/30"></span>
+                <span class="text-[#e07a2e]">❦</span>
+                <span class="flex-1 border-t border-dashed border-[#0f2a1d]/30"></span>
+            </div>
+
+            <!-- Party-Daten -->
+            <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e] pb-3">02 · Migration status</p>
+            <div class="grid grid-cols-2 gap-x-5 gap-y-5 max-md:gap-x-3">
+                {% for field in guest_form %}
+                    <div class="{% if field.name == 'about_me' %}col-span-2{% else %}col-span-1 max-md:col-span-2{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="block text-xs uppercase tracking-[0.2em] text-[#2f5d3a] pb-1">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="flex justify-center pt-10">
+                <button type="submit"
+                        class="group inline-flex items-center gap-3 px-10 py-3.5 bg-[#e07a2e] text-[#0f2a1d]
+                               text-sm font-bold uppercase tracking-[0.25em] border-2 border-[#0f2a1d]
+                               shadow-[4px_4px_0_#0f2a1d] cursor-pointer transition duration-200
+                               hover:bg-[#e9c25a] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0f2a1d]
+                               active:translate-x-1 active:translate-y-1 active:shadow-none">
+                    Stamp &amp; save
+                    <span class="transition duration-200 group-hover:rotate-12">✓</span>
+                </button>
+            </div>
+        </form>
+    </div>
 
 </div>
+
+<footer class="w-full bg-[#0f2a1d] flex items-center justify-center py-4 max-md:py-3">
+    <p class="text-2xl text-[#e9c25a] font-black max-md:text-lg">Migration</p>
+</footer>
 
 </body>
 </html>

@@ -1,21 +1,16 @@
-<div class="faqEintrag">
-    <div class="fragenContainer relative py-3 text-center cursor-pointer hover:scale-105 transition duration-500
-                max-md:pr-5">
-        <p class="pb-4 font-extrabold">{{ frage }}
-        <p class="absolute right-10 translate-y-[-75%] top-1/2 text-4xl
-                  max-md:scale-50 max-md:right-0
-">+</p>
-        <hr class="mx-[10%] opacity-40">
-    </div>
+<div class="faqEintrag py-1">
+    <button type="button"
+            class="frage group w-full flex items-start gap-4 py-4 text-left cursor-pointer
+                   transition duration-300 hover:text-[#e07a2e]">
+        <span class="shrink-0 pt-1 text-xs tracking-[0.2em] text-[#e07a2e]">{{ forloop.counter|stringformat:"02d" }}</span>
+        <span class="flex-1 font-['Playfair_Display'] text-xl font-bold leading-snug max-md:text-lg">{{ frage }}</span>
+        <span class="pfeil shrink-0 size-7 flex items-center justify-center rounded-full border border-[#e07a2e]/60
+                     text-[#e07a2e] text-lg leading-none transition duration-300">+</span>
+    </button>
 
-    <div class="antwortContainer px-[10%] grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-in-out">
+    <div class="antwortContainer grid grid-rows-[0fr] transition-all duration-500">
         <div class="overflow-hidden">
-            <div class="border-x px-[5%]">
-                <p>
-                    {{ antwort }}
-                </p>
-            </div>
-            <div class="border-b mx-[3%]"></div>
+            <p class="pl-9 pr-11 pb-5 leading-relaxed text-[#2f5d3a] max-md:pl-8 max-md:pr-2">{{ antwort|linebreaksbr }}</p>
         </div>
     </div>
 </div>

@@ -1,22 +1,15 @@
-const fragen_container = document.querySelectorAll(".fragenContainer");
+const fragen = document.querySelectorAll(".frage");
 
+for (const frage of fragen) {
+    frage.addEventListener("click", () => {
+        const eintrag = frage.closest(".faqEintrag");
+        const antwort = eintrag.querySelector(".antwortContainer");
+        const pfeil = eintrag.querySelector(".pfeil");
 
-for (const frage of fragen_container) {
-    frage.addEventListener("click",() => {
-
-        let antwort = frage.closest(".faqEintrag").querySelector(".antwortContainer")
-
-        if (!antwort.classList.contains("hidden")) {
-            antwort.classList.toggle("grid-rows-[0fr]");
-            antwort.classList.toggle("grid-rows-[1fr]");
-        }
-
-        else {
-            antwort.classList.remove("hidden")
-        }
-
-
-
-    })
+        antwort.classList.toggle("grid-rows-[0fr]");
+        antwort.classList.toggle("grid-rows-[1fr]");
+        pfeil.classList.toggle("rotate-45");
+        pfeil.classList.toggle("bg-[#e07a2e]");
+        pfeil.classList.toggle("text-[#f8f1de]");
+    });
 }
-

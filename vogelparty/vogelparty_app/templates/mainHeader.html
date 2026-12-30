@@ -1,0 +1,26 @@
+{% load static tailwind_tags %}
+<header class="grid grid-cols-3 items-center px-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
+               max-md:px-3 max-md:h-[8vh]">
+
+    <p class="text-left text-sm uppercase tracking-[0.25em] text-[#f1e8d2]/80
+              max-md:text-[10px] max-md:tracking-widest">Est. 1997</p>
+
+    <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
+
+    <div class="flex items-center justify-end gap-5 max-md:gap-2">
+        <p class="text-sm uppercase tracking-[0.25em] text-[#f1e8d2]/80
+                  max-md:text-[10px] max-md:tracking-widest">0.217€</p>
+
+        <a href="{% url 'profile' %}" title="Your profile"
+           class="group flex flex-col items-center gap-1">
+            <span class="size-14 flex items-center justify-center rounded-full border-2 border-[#e9c25a]/70
+                         transition duration-300 group-hover:bg-[#e9c25a]/15 group-hover:border-[#e9c25a]
+                         max-md:size-9 max-md:border">
+                <img src="{% static 'vogelparty_app/img/svg/bird_icon.svg' %}" alt="Your profile"
+                     class="size-9 -scale-x-100 transition duration-300 group-hover:-rotate-12
+                            max-md:size-6">
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-[#e9c25a]/80 max-md:hidden">Passport</span>
+        </a>
+    </div>
+</header>

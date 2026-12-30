@@ -16,141 +16,163 @@
     <script src="{% static 'vogelparty_app/js/editComment.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
-<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-cover bg-fixed bg-center bg-[#f1e8d2]">
+<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-[#f1e8d2]">
 
 <div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
 
-    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
-                max-md:p-2 max-md:h-[8vh]">
-        <p class="text-left max-md:text-xs">Est. 1997</p>
-        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
-        <p class="text-right max-md:text-xs">0.217€</p>
-    </header>
+    {% include 'mainHeader.html' %}
     {% include 'navbar.html' %}
-    <div id="countdownContainer" class="">
-        <div class="py-5">
-            <div class="max-w-xl mx-auto px-4">
-                <div class="grid grid-cols-4 gap-4 text-center max-md:gap-2">
 
-                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
-                        <p id="tage" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
-                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Days</p>
-                    </div>
+    <!-- Countdown -->
+    <div id="countdownContainer" class="pt-8 pb-6 max-md:pt-5 max-md:pb-4">
+        <p class="text-center text-xs tracking-[0.35em] uppercase text-[#e07a2e] pb-4 max-md:pb-3">Until take-off</p>
+        <div class="max-w-xl mx-auto px-4">
+            <div class="grid grid-cols-4 gap-4 text-center max-md:gap-2">
 
-                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
-                        <p id="stunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
-                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Hours</p>
-                    </div>
-
-                    <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
-                        <p id="minuten" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
-                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Minutes</p>
-                    </div>
-
-                    <div class="bg-[#0f2a1d] border-b-4 border-[#e07a2e] rounded-xl py-5 shadow-lg max-md:py-3">
-                        <p id="sekunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e07a2e] tabular-nums max-md:text-3xl">00</p>
-                        <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Seconds</p>
-                    </div>
-
+                <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                    <p id="tage" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Days</p>
                 </div>
+
+                <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                    <p id="stunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Hours</p>
+                </div>
+
+                <div class="bg-[#0f2a1d] border-b-4 border-[#e9c25a] rounded-xl py-5 shadow-lg max-md:py-3">
+                    <p id="minuten" class="font-['Playfair_Display'] text-5xl font-black text-[#e9c25a] tabular-nums max-md:text-3xl">00</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Minutes</p>
+                </div>
+
+                <div class="bg-[#0f2a1d] border-b-4 border-[#e07a2e] rounded-xl py-5 shadow-lg max-md:py-3">
+                    <p id="sekunden" class="font-['Playfair_Display'] text-5xl font-black text-[#e07a2e] tabular-nums max-md:text-3xl">00</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-[#f1e8d2]/80 max-md:text-[10px] max-md:tracking-widest">Seconds</p>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <div id="datumsHeader" class="grid grid-cols-3 items-center h-[6vh] px-8 border-y-2 border-[#0f2a1d] text-[#2f5d3a]">
-        <p id="datum" class="text-left max-md:text-xs">Datum</p>
-        <p id="flugbedingungen" class="text-center max-md:text-xs">Flugbedingungen</p>
-        <p id="artikelnummer" class="text-right max-md:text-xs">Nummer vom Artikel</p>
+    <!-- Datumszeile -->
+    <div id="datumsHeader" class="grid grid-cols-3 items-center h-[6vh] px-8 border-y-2 border-[#0f2a1d] text-[#2f5d3a]
+                                  text-sm tracking-[0.15em] uppercase max-md:px-2 max-md:text-[10px] max-md:tracking-normal">
+        <p id="datum" class="text-left">Datum</p>
+        <p id="flugbedingungen" class="text-center">Flugbedingungen</p>
+        <p id="artikelnummer" class="text-right">Nummer vom Artikel</p>
     </div>
-
-
+    <div class="border-b border-[#0f2a1d] mt-1"></div>
 
     {% block content %}
         <section class="relative">
             <button id="pfeilLinks" type="button" aria-label="Previous"
-                    class="text-[#0f2a1d] absolute left-0 top-60 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] max-md:invisible">
+                    class="absolute left-2 top-40 z-10 size-12 flex items-center justify-center rounded-full
+                           border-2 border-[#0f2a1d] bg-[#f1e8d2] text-2xl text-[#0f2a1d] cursor-pointer
+                           shadow-[3px_3px_0_#0f2a1d] transition duration-200
+                           hover:bg-[#e9c25a] hover:-translate-y-0.5
+                           max-md:invisible">
                 ←
             </button>
 
-            <div id="carousel" class="pt-20 text-[#0f2a1d] flex overflow-scroll scrollbar-none
-                    max-md:pt-0">
+            <div id="carousel" class="flex overflow-scroll scrollbar-none text-[#0f2a1d]">
 
                 {% for artikel in artikel_liste %}
                     <article class="article w-full shrink-0 snap-center transition duration-2000">
-                        <h1 class="font-['Playfair_Display'] text-7xl font-bold pt-10 text-center bg-amber-50 text-[#0f2a1d]
-                            max-md:text-5xl">{{ artikel.ueberschrift }}</h1>
-                        <p class="text-2xl px-20 pt-10 text-[#e07a2e] italic font-semibold bg-amber-50
-                            max-md:text-2xl max-md:px-5 text-center"> {{ artikel.unteruberschrift }}</p>
-                        <time datetime="{{ artikel.erstellt|date:'Y-m-d' }}"
-                              class="block pt-4 text-center text-sm uppercase tracking-widest text-[#2f5d3a] bg-amber-50
-                             max-md:pt-2 max-md:text-xs">
-                            {{ artikel.erstellt|date:"j F Y" }}
-                        </time>
-                        {% if artikel.einleitung %}
-                            <p class="text-2xl px-20 pt-10 text-left text-[#e07a2e] italic font-semibold bg-amber-50
-                          max-md:text-2xl max-md:px-5">{{ artikel.einleitung }}</p>
-                        {% endif %}
-                        <p class="text-xl px-20 pb-10 pt-10 wrap-break-word text-[#0f2a1d] bg-amber-50
-                          max-md:text-base max-md:px-7">{{ artikel.text|linebreaksbr }}</p>
 
-                        <section class="px-20 pt-16 pb-10 max-md:px-5">
+                        <!-- Artikel -->
+                        <div class="max-w-4xl mx-auto px-20 pt-14 pb-6 max-md:px-5 max-md:pt-8">
+                            <p class="text-center text-xs tracking-[0.35em] uppercase text-[#e07a2e]">Breaking news</p>
+                            <h2 class="font-['Playfair_Display'] text-7xl font-black leading-[1.05] text-center pt-3
+                                       max-md:text-4xl">{{ artikel.ueberschrift }}</h2>
+
+                            {% if artikel.unteruberschrift %}
+                                <p class="font-['Playfair_Display'] text-2xl italic text-center text-[#e07a2e] pt-5
+                                          max-md:text-lg">{{ artikel.unteruberschrift }}</p>
+                            {% endif %}
+
+                            <div class="flex items-center justify-center gap-4 pt-6">
+                                <span class="w-16 border-t border-[#0f2a1d]/40"></span>
+                                <time datetime="{{ artikel.erstellt|date:'Y-m-d' }}"
+                                      class="text-xs uppercase tracking-[0.3em] text-[#2f5d3a]">
+                                    {{ artikel.erstellt|date:"j F Y" }}
+                                </time>
+                                <span class="w-16 border-t border-[#0f2a1d]/40"></span>
+                            </div>
+
+                            {% if artikel.einleitung %}
+                                <p class="text-xl leading-relaxed italic text-[#2f5d3a] pt-10 border-l-4 border-[#e07a2e] pl-5
+                                          max-md:text-lg max-md:pt-6">{{ artikel.einleitung }}</p>
+                            {% endif %}
+
+                            <p class="text-xl leading-relaxed pt-8 wrap-break-word
+                                      first-letter:font-['Playfair_Display'] first-letter:text-7xl first-letter:font-black
+                                      first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.8]
+                                      first-letter:text-[#e07a2e]
+                                      max-md:text-base max-md:first-letter:text-5xl">{{ artikel.text|linebreaksbr }}</p>
+                        </div>
+
+                        <!-- Leserbriefe -->
+                        <section class="max-w-5xl mx-auto px-20 pt-16 pb-10 max-md:px-4 max-md:pt-10">
                             <div class="h-1 border-t-[3px] border-b border-[#0f2a1d] mb-6"></div>
-                            <p class="text-center text-xs tracking-[0.3em] text-[#2f5d3a]">
-                                THE MAILBAG · {{ artikel.kommentare.all|length }} LETTERS RECEIVED
+                            <p class="text-center text-xs tracking-[0.3em] uppercase text-[#2f5d3a]">
+                                The mailbag · {{ artikel.kommentare.all|length }} letter{{ artikel.kommentare.all|length|pluralize }} received
                             </p>
-                            <h2 class="font-['Playfair_Display'] text-5xl font-bold text-center text-[#0f2a1d] pt-1
-                                max-md:text-3xl">Letters to the Editor</h2>
+                            <h2 class="font-['Playfair_Display'] text-5xl font-bold text-center pt-1 max-md:text-3xl">Letters to the Editor</h2>
                             <p class="font-['Playfair_Display'] italic text-center text-sm text-[#2f5d3a] pt-2 pb-10">
                                 The editors reserve the right to shorten letters. Pigeons will not be printed.
                             </p>
 
                             <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
                                 {% for comment in artikel.kommentare.all %}
-                                    <div class="kommentarContainer relative bg-[#f8f1de] border border-[#0f2a1d]/20 p-6 pb-4 transition duration-300
-                                        hover:rotate-0 hover:-translate-y-1 motion-reduce:transition-none
-                                        {% if forloop.counter|divisibleby:2 %}rotate-1{% else %}-rotate-1{% endif %}">
+                                    <div class="kommentarContainer relative bg-[#f8f1de] border border-[#0f2a1d]/20 p-6 pb-4
+                                                shadow-[4px_4px_0_#0f2a1d14] transition duration-300
+                                                hover:rotate-0 hover:-translate-y-1 motion-reduce:transition-none
+                                                {% if forloop.counter|divisibleby:2 %}rotate-1{% else %}-rotate-1{% endif %}">
 
-                                        <div class="absolute top-6 right-3 size-16 rounded-full border-dashed border-[1.5px] border-[#2f5d3a]/60
-                                            flex items-center justify-center text-center text-[11px] leading-tight
-                                            tracking-widest text-[#2f5d3a] -rotate-12 uppercase">
+                                        <div class="absolute top-5 right-4 size-16 rounded-full border-dashed border-[1.5px] border-[#2f5d3a]/60
+                                                    flex items-center justify-center text-center text-[10px] leading-tight
+                                                    tracking-widest text-[#2f5d3a] -rotate-12 uppercase">
                                             {{ comment.autor.guest.bird|default:"Guest" }}<br>{{ comment.erstellt|date:"j M" }}
                                         </div>
 
-
                                         <p class="font-['Playfair_Display'] italic text-sm text-[#2f5d3a] pb-2">Dear Editor,</p>
 
-                                        <p class="commentTextArea font-['Playfair_Display'] text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word
-                                          max-md:text-base">{{ comment.text|linebreaksbr }}</p>
+                                        <p class="commentTextArea font-['Playfair_Display'] text-lg leading-relaxed pr-16 wrap-break-word
+                                                  max-md:text-base">{{ comment.text|linebreaksbr }}</p>
 
                                         <p class="font-['Playfair_Display'] italic text-right text-[#e07a2e] pt-4">
                                             — {{ comment.autor.first_name }}{% if comment.autor.guest.bird %}, {{ comment.autor.guest.bird }}{% endif %}
                                         </p>
 
-                                            {% if comment.autor == request.user %}
-                                            <form method="post" action="{%  url "delete_comment" comment.id %}">
+                                        {% if comment.autor == request.user %}
+                                            <form method="post" action="{% url 'edit_comment' comment.id %}" class="commentTextAreaNew hidden pt-3">
                                                 {% csrf_token %}
-                                                <button type="submit" class="retractButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
-                                                    Retract letter
+                                                <textarea name="text" maxlength="500" required
+                                                          class="w-full h-32 p-3 bg-[#f1e8d2] border border-[#0f2a1d]/40 resize-none
+                                                                 font-['Playfair_Display'] text-[#0f2a1d]
+                                                                 focus:outline-none focus:border-[#e07a2e]">{{ comment.text }}</textarea>
+                                                <div class="flex justify-end gap-4 pt-2">
+                                                    <button type="button" class="cancelEditButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                        Cancel
+                                                    </button>
+                                                    <button type="submit" class="text-xs uppercase tracking-widest text-[#e07a2e] hover:text-[#0f2a1d] cursor-pointer">
+                                                        Save changes
+                                                    </button>
+                                                </div>
+                                            </form>
+
+                                            <div class="commentButtons flex justify-end gap-4 pt-3 mt-3 border-t border-dashed border-[#0f2a1d]/20">
+                                                <button type="button" class="editCommentButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                    Edit letter
                                                 </button>
-                                            </form>
-                                            {% endif %}
-
-                                            {% if comment.autor == request.user %}
-
-                                            <button type="button" class=" editCommentButton text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
-                                                edit letter
-                                            </button>
-                                            <form method="post" action="{% url "edit_comment" comment.id%}">
-                                                {% csrf_token %}
-                                                <textarea name="text" class="commentTextAreaNew hidden text-lg leading-relaxed text-[#0f2a1d] pr-16 wrap-break-word max-md:text-base">
-                                                {{comment.text|linebreaksbr}}
-                                                </textarea>
-                                            <button type="submit" class="saveEditButton hidden text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
-                                                Save changes
-                                            </button>
-
-                                            </form>
-                                            {% endif %}
+                                                <form method="post" action="{% url 'delete_comment' comment.id %}"
+                                                      onsubmit="return confirm('Retract this letter?')">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="text-xs uppercase tracking-widest text-[#2f5d3a]/70 hover:text-[#e07a2e] cursor-pointer">
+                                                        Retract letter
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        {% endif %}
                                     </div>
 
                                 {% empty %}
@@ -160,28 +182,30 @@
                                 {% endfor %}
                             </div>
 
-                            <form method="post" class="mt-12 border-2 border-dashed border-[#e07a2e] p-6 max-md:p-4">
+                            <!-- Neuer Leserbrief -->
+                            <form method="post" class="mt-14 border-2 border-dashed border-[#e07a2e] bg-[#f8f1de]/60 p-6 max-md:p-4">
                                 {% csrf_token %}
                                 <input type="hidden" name="artikel_id" value="{{ artikel.id }}">
                                 <div class="flex justify-between items-start pb-3">
                                     <div>
-                                        <p class="text-xs tracking-[0.3em] text-[#e07a2e]">PAR AVION · AIR MAIL</p>
-                                        <p class="font-['Playfair_Display'] text-3xl font-bold text-[#0f2a1d] pt-1
-                                              max-md:text-2xl">Write to the Editor</p>
+                                        <p class="text-xs tracking-[0.3em] uppercase text-[#e07a2e]">Par avion · Air mail</p>
+                                        <p class="font-['Playfair_Display'] text-3xl font-bold pt-1 max-md:text-2xl">Write to the Editor</p>
                                     </div>
                                     <div class="w-11 h-[52px] border-2 border-dashed border-[#e07a2e] flex items-center justify-center
-                                            text-[#e07a2e] text-xl">✉</div>
+                                                text-[#e07a2e] text-xl rotate-6">✉</div>
                                 </div>
-                                <textarea id="textfeldComment" name="text" maxlength="500" required placeholder="Dear Editor, …"
+                                <textarea name="text" maxlength="500" required placeholder="Dear Editor, …"
                                           class="briefFeld w-full h-32 p-3 bg-[#f8f1de] border border-[#0f2a1d]/40 resize-none
-                                             font-['Playfair_Display'] italic text-[#0f2a1d] placeholder:text-[#2f5d3a]/60
-                                             focus:outline-none focus:border-[#e07a2e]"></textarea>
+                                                 font-['Playfair_Display'] italic text-[#0f2a1d] placeholder:text-[#2f5d3a]/60
+                                                 focus:outline-none focus:border-[#e07a2e]"></textarea>
                                 <div class="flex justify-between items-center pt-3 gap-3 flex-wrap">
-                                    <span id="anzahl" class="briefZaehler text-xs tracking-widest text-[#2f5d3a]">0 / 500</span>
+                                    <span class="briefZaehler text-xs tracking-widest text-[#2f5d3a]">0 / 500</span>
                                     <button type="submit"
-                                            class="px-6 py-2.5 bg-[#0f2a1d] text-[#f1e8d2] text-xs tracking-[0.15em]
-                                               hover:bg-[#2f5d3a] transition">
-                                        SEND BY CARRIER SWALLOW
+                                            class="group inline-flex items-center gap-2 px-6 py-2.5 bg-[#0f2a1d] text-[#f1e8d2] text-xs uppercase tracking-[0.15em]
+                                                   border-2 border-[#0f2a1d] shadow-[3px_3px_0_#e07a2e] transition duration-200
+                                                   hover:bg-[#2f5d3a] hover:-translate-y-0.5 active:translate-y-0 active:shadow-none cursor-pointer">
+                                        Send by carrier swallow
+                                        <span class="transition duration-200 group-hover:translate-x-1">→</span>
                                     </button>
                                 </div>
                             </form>
@@ -194,8 +218,11 @@
             </div>
 
             <button id="pfeilRechts" type="button" aria-label="Next"
-                    class="text-[#0f2a1d] absolute right-0 top-60 z-10 text-4xl px-3 cursor-pointer hover:scale-125 hover:text-[#e07a2e] transition
-                max-md:animate-bounce">
+                    class="absolute right-2 top-40 z-10 size-12 flex items-center justify-center rounded-full
+                           border-2 border-[#0f2a1d] bg-[#f1e8d2] text-2xl text-[#0f2a1d] cursor-pointer
+                           shadow-[3px_3px_0_#0f2a1d] transition duration-200
+                           hover:bg-[#e9c25a] hover:-translate-y-0.5
+                           max-md:top-6 max-md:right-1 max-md:size-10 max-md:text-xl max-md:animate-bounce">
                 →
             </button>
 

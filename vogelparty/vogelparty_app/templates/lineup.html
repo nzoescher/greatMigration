@@ -4,62 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}The Great Migration{% endblock %}</title>
+    <title>{% block title %}The Great Migration - Line-Up{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     {% tailwind_css %}
-    <script src="{% static 'vogelparty_app/js/carousel.js' %}" defer></script>
-    <script src="{% static 'vogelparty_app/js/datum.js' %}" defer></script>
     {% block scripts %}{% endblock %}
 </head>
-<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-[#f1e8d2] bg-cover bg-fixed bg-center">
+<body class="font-['Old_Standard_TT'] min-h-screen text-[#0f2a1d] bg-[#f1e8d2]">
 
-<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl">
+<div class="px-10 py-10 max-md:px-2 max-md:py-2 bg-[#f1e8d2] shadow-2xl min-h-screen">
 
-    <header class="grid grid-cols-3 items-center p-8 h-[15vh] bg-[#0f2a1d] text-[#f1e8d2]
-                max-md:p-2 max-md:h-[8vh]">
-        <p class="text-left max-md:text-xs">Est. 1997</p>
-        <h1 class="font-['UnifrakturMaguntia'] text-6xl text-center text-[#e9c25a] font-black max-md:text-xl">Migrations</h1>
-        <p class="text-right max-md:text-xs">0.217€</p>
-    </header>
-{% include 'navbar.html' %}
+    {% include 'mainHeader.html' %}
+    {% include 'navbar.html' %}
 
-    <div id="uberschriftHeader" class="pt-[3%] flex justify-center items-center">
-        <div class="relative">
-            <h2 class="text-5xl">Line-Up</h2>
-            <img src="{% static '' %}" alt=""
-                 class="scale-170 absolute -right-full top-[-20%] translate-x-full
-                    max-md:scale-120 max-md:right-[-20%] max-md:top-[-20%]">
+    <!-- Seitenkopf -->
+    <div class="pt-16 text-center max-md:pt-10 max-md:px-4">
+        <p class="text-xs tracking-[0.35em] uppercase text-[#e07a2e]">Confirmed arrivals</p>
+        <h2 class="font-['Playfair_Display'] text-6xl font-black pt-2 max-md:text-4xl">The Line-Up</h2>
+        <div class="flex items-center justify-center gap-3 pt-5">
+            <span class="w-16 border-t border-[#0f2a1d]/40"></span>
+            <span class="text-[#e07a2e] text-sm tracking-[0.4em]">✦ ✦ ✦</span>
+            <span class="w-16 border-t border-[#0f2a1d]/40"></span>
         </div>
-    </div>
-
-    <hr class="mt-4 w-1/3 mx-auto max-md:w-4/5">
-
-    <div id="erklaerung" class="px-[20%] pt-10 flex justify-center max-md:px-4">
-        <p class="relative z-10 max-w-2xl text-center text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
+        <p class="max-w-2xl mx-auto pt-6 text-lg leading-relaxed italic text-[#2f5d3a] max-md:text-base">
             The Line-Up is in. These are the birds who have confirmed they'll be spreading their wings for the party of the year.
-
-            Find yourself, admire the competition, and start planning your entrance. If two of you have chosen the same bird, we suggest settling it peacefully before the night. Or not. The toucan does love a good duel.
+        </p>
+        <p class="max-w-2xl mx-auto pt-3 text-sm italic text-[#2f5d3a]/80">
+            Find yourself, admire the competition and start planning your entrance. If two of you have chosen the same bird,
+            we suggest settling it peacefully before the night. Or not. The toucan does love a good duel.
         </p>
     </div>
-</div>
 
-<div class=" min-h-screen bg-[#f1e8d2]">
-    <div class=" mb-[2%] relative h-screen bg-contain bg-no-repeat bg-center " style="background-image: url('{% static 'vogelparty_app/img/background_lineup.webp' %}')">
-        <div id="lineupContainer" class="absolute w-[30%] h-[30%] top-1/2 -translate-y-1/3 left-1/2 -translate-x-1/2 max-md:w-[80%] max-md:pt-[2%] max-md:text-sm">
-            <p class="font-bold text-center">
-                {% for guest in guests %}
-                    <span class="whitespace-nowrap ">{{ guest.bird }}</span>{% if not forloop.last %} - {% endif %}
-                {% endfor %}
-            </p>
+    <!-- Festival-Plakat -->
+    <div class="max-w-xl mx-auto pt-14 max-md:pt-10 max-md:px-2">
+        <div class="@container relative w-full shadow-[6px_6px_0_#0f2a1d1a]">
+            <img src="{% static 'vogelparty_app/img/background_lineup.webp' %}" alt="Festival poster of the Great Migration"
+                 class="w-full h-auto">
+            <div id="lineupContainer"
+                 class="absolute w-[34%] top-1/2 -translate-y-1/3 left-1/2 -translate-x-1/2
+                        max-md:w-[70%]">
+                <p class="font-['Playfair_Display'] font-black text-center leading-snug text-[3.2cqw]">
+                    {% for guest in guests %}
+                        <span class="whitespace-nowrap">{{ guest.bird }}</span>{% if not forloop.last %} <span class="text-[#e07a2e]">·</span> {% endif %}
+                    {% empty %}
+                        <span class="italic font-normal">The stage is still empty…</span>
+                    {% endfor %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gästeliste -->
+    <div class="max-w-5xl mx-auto px-6 pt-16 pb-10 max-md:px-2 max-md:pt-10">
+        <div class="flex items-center gap-4 pb-10 px-10 max-md:px-4">
+            <span class="flex-1 border-t border-[#0f2a1d]/30"></span>
+            <span class="text-[#e07a2e] text-xl">❦</span>
+            <span class="flex-1 border-t border-[#0f2a1d]/30"></span>
         </div>
 
+        <div class="text-center pb-8">
+            <p class="text-xs tracking-[0.25em] uppercase text-[#e07a2e]">The flock · {{ guests|length }} bird{{ guests|length|pluralize }} confirmed</p>
+            <h2 class="font-['Playfair_Display'] text-4xl font-bold pt-1 pb-3 max-md:text-3xl">Who is who</h2>
+            <span class="inline-block w-16 border-t-2 border-[#e07a2e]"></span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 max-md:grid-cols-2 max-md:gap-3">
+            {% for guest in guests %}
+                <div class="text-center bg-[#f8f1de] border border-dashed border-[#0f2a1d]/40 rounded-lg px-3 py-5
+                            transition duration-300 hover:-translate-y-1 hover:border-[#e07a2e]
+                            {% if forloop.counter|divisibleby:2 %}rotate-1{% else %}-rotate-1{% endif %} hover:rotate-0">
+                    <p class="text-xs tracking-[0.2em] uppercase text-[#2f5d3a] truncate">{{ guest.user.first_name }}</p>
+                    <p class="font-['Playfair_Display'] text-xl font-bold leading-tight pt-1 wrap-break-word">{{ guest.bird|default:"Undecided" }}</p>
+                </div>
+            {% empty %}
+                <p class="col-span-4 text-center italic text-[#2f5d3a] max-md:col-span-2">
+                    No confirmations yet. The first bird gets the best perch.
+                </p>
+            {% endfor %}
+        </div>
     </div>
+
 </div>
 
-<footer class="mt-10 w-full bg-[#0f2a1d] flex items-center justify-center py-4
-               max-md:mt-6 max-md:py-3">
+<footer class="w-full bg-[#0f2a1d] flex items-center justify-center py-4 max-md:py-3">
     <p class="text-2xl text-[#e9c25a] font-black max-md:text-lg">Migration</p>
 </footer>
 
