@@ -28,16 +28,10 @@ Das Thema: Jeder Gast ist ein Vogel, die Party ist eine Vogelwanderung, und Taub
 
 Der Zufallsvogel-Generator nutzt eine Liste von Vogelarten aus der **IOC World Bird List** (Lizenz CC BY 3.0), die mit pandas gefiltert wurde. Beschreibungen, Bilder und Links zu jeder Art wurden über die **Wikipedia-REST-Schnittstelle** abgerufen und als statische JSON-Datei gespeichert, die die Seite per `fetch` lädt. Die Inhalte von Wikipedia stehen unter CC BY-SA, jeder Vogel verlinkt auf seinen Wikipedia-Artikel.
 
-## Loslegen
-
 ### Voraussetzungen
 
 - Python 3.13 oder neuer
 - Node.js und npm (für Tailwind)
-
-### Lokal starten
-
-Tailwind und den Django-Server in zwei Terminals starten:
 
 ### Umgebungsvariablen
 
