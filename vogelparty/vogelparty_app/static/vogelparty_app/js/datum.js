@@ -25,7 +25,7 @@ const wetter = [
 let wetterspruch = wetter[Math.floor(Math.random() * wetter.length)];
 
 if (!istHandy){
-datum.textContent = wochentage[tag] +", " + heute.getDate()+"." + heute.getMonth() + "." + heute.getFullYear()
+datum.textContent = wochentage[tag] +", " + heute.getDate()+"." + (heute.getMonth()+1) + "." + heute.getFullYear()
     bedingungen.textContent = wetterspruch
 }
 
