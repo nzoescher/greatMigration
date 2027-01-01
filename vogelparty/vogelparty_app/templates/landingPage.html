@@ -132,13 +132,21 @@
                 <input type="hidden" name="aktion" value="vogel">
 
                 {% for field in guest_form %}
-                    <div class="[&_select]:block [&_select]:w-full [&_select]:bg-amber-50 [&_select]:text-emerald-950 [&_select]:text-lg [&_select]:rounded-full [&_select]:px-5 [&_select]:py-3
-                        [&_select]:border-2 [&_select]:border-amber-300 [&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-amber-300 [&_select]:cursor-pointer
-                        [&_input]:block [&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-3
-                        [&_input]:border-2 [&_input]:border-amber-300 [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300">
-                        <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-2 px-5">{{ field.label }}</label>
-                        {{ field }}
-                    </div>
+                    {% for field in guest_form %}
+                        <div class="[&_select]:block [&_select]:w-full [&_select]:bg-amber-50 [&_select]:text-emerald-950 [&_select]:text-lg [&_select]:rounded-full [&_select]:px-5 [&_select]:py-3
+                                    [&_select]:border-2 [&_select]:border-amber-300 [&_select]:outline-none [&_select]:focus:ring-4 [&_select]:focus:ring-amber-300 [&_select]:cursor-pointer
+                                    [&_select]:[color-scheme:light]
+                                    [&_option]:bg-amber-50 [&_option]:text-emerald-950
+                                    [&_input]:block [&_input]:w-full [&_input]:bg-amber-50 [&_input]:text-emerald-950 [&_input]:text-lg [&_input]:rounded-full [&_input]:px-5 [&_input]:py-3
+                                    [&_input]:border-2 [&_input]:border-amber-300 [&_input]:outline-none [&_input]:focus:ring-4 [&_input]:focus:ring-amber-300
+                                    [&_textarea]:block [&_textarea]:w-full [&_textarea]:h-28 [&_textarea]:bg-amber-50 [&_textarea]:text-emerald-950 [&_textarea]:text-base
+                                    [&_textarea]:rounded-3xl [&_textarea]:px-5 [&_textarea]:py-3 [&_textarea]:resize-none
+                                    [&_textarea]:border-2 [&_textarea]:border-amber-300 [&_textarea]:outline-none [&_textarea]:focus:ring-4 [&_textarea]:focus:ring-amber-300
+                                    [&_textarea]:placeholder:text-emerald-950/50">
+                            <label for="{{ field.id_for_label }}" class="block font-bold text-sm text-amber-200 mb-2 px-5">{{ field.label }}</label>
+                            {{ field }}
+                        </div>
+                    {% endfor %}
                 {% endfor %}
 
                 <p class="fehler text-orange-300 text-sm text-center whitespace-pre-line"></p>
