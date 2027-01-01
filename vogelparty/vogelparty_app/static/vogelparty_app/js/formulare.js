@@ -22,16 +22,33 @@ function formularEinblenden(box) {
     box.style.scale = 1;
 }
 
-function verbindeFormular(boxId, danach) {
+function warte(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function verbindeFormular(boxId, danach, erfolgsText) {
     const box = document.getElementById(boxId);
     const formular = box.querySelector("form");
     const absendeKnopf = formular.querySelector("button[type=submit]");
     const knopfText = absendeKnopf.textContent;
+    const fehlerFeld = formular.querySelector(".fehler");
+    const erfolgFeld = formular.querySelector(".erfolg");
+
+    function knopfZuruecksetzen() {
+        absendeKnopf.disabled = false;
+        absendeKnopf.textContent = knopfText;
+    }
 
     formular.addEventListener("submit", async (event) => {
         event.preventDefault();
+        fehlerFeld.textContent = "";
         absendeKnopf.disabled = true;
         absendeKnopf.textContent = "Flapping...";
+
+        // Dauert es länger, bekommt der Gast eine zweite Rückmeldung
+        const langsamTimer = setTimeout(() => {
+            absendeKnopf.textContent = "Still flapping, almost there...";
+        }, 3000);
 
         let daten;
         try {
@@ -42,20 +59,28 @@ function verbindeFormular(boxId, danach) {
             });
             daten = await antwort.json();
         } catch (fehler) {
-            formular.querySelector(".fehler").textContent = "Something went wrong. Please try again.";
-            absendeKnopf.disabled = false;
-            absendeKnopf.textContent = knopfText;
+            clearTimeout(langsamTimer);
+            fehlerFeld.textContent = "Something went wrong. Please reload the page and try again.";
+            knopfZuruecksetzen();
             return;
         }
 
+        clearTimeout(langsamTimer);
+
         if (daten.ok) {
+            // Erst im Formular bestätigen, dann ausblenden
+            if (erfolgFeld && erfolgsText) {
+                erfolgFeld.textContent = erfolgsText(daten);
+                erfolgFeld.classList.remove("hidden");
+                absendeKnopf.textContent = "Success!";
+                await warte(1500);
+            }
             formularAusblenden(box);
             danach(daten);
         } else {
             const texte = Object.values(daten.fehler).flat().map((f) => f.message);
-            formular.querySelector(".fehler").textContent = texte.join("\n");
-            absendeKnopf.disabled = false;
-            absendeKnopf.textContent = knopfText;
+            fehlerFeld.textContent = texte.join("\n");
+            knopfZuruecksetzen();
         }
     });
 }
@@ -81,5 +106,5 @@ async function storyGehtWeiter(daten) {
 }
 
 verbindeFormular("registerForm", frageNachVogel);
-verbindeFormular("loginForm", storyGehtWeiter);
+verbindeFormular("loginForm", storyGehtWeiter, (daten) => `Welcome back, ${daten.name}! Preparing for take-off...`);
 verbindeFormular("birdForm", storyGehtWeiter);
