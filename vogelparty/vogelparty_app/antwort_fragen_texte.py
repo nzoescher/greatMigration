@@ -1,62 +1,52 @@
 FAQS = [
     (
         "Can I identify as two birds at the same time?",
-        "Absolutely. The jungle is a place of acceptance.\n\n"
-        "However, please note that you will still only receive one piece of cake. "
-        "The Committee has looked into this very carefully, and the cake is not negotiable.",
+        "Absolutely. The Great Migration is a place of acceptance.\n\n"
+        "However, please note that you will still only receive one piece of cake.",
     ),
     (
         "Is it cannibalism if a chicken eats chicken nuggets?",
-        "This question has divided the Committee for three full meetings and one very tense lunch.\n\n"
-        "The official position is: we would rather not know. Chicken nuggets will therefore not be served. "
-        "Neither will anything else shaped like a bird, a nest or an egg.",
+        "This question has troubled us for three full meetings and one very tense lunch.\n\n"
+        "The official position is that we have no official answer. Chicken nuggets or anything resembling an egg or nest will therefore not be served.",
     ),
     (
         "Is it acceptable to shit on someone's car?",
-        "At the party: no. There are no cars in the jungle, and we would like to keep it that way.\n\n"
-        "On the way home: we cannot stop you. But the Committee kindly reminds you that pigeons "
-        "have made this their entire personality, and you do not want to be mistaken for one.",
+        "At the party: no. There are no cars at the location and we would like to keep it that way. \n\n"
+        "On the way home: we cannot stop you.",
     ),
     (
         "Is it rude to fly south halfway through the party?",
-        "Migration is a natural instinct, and we respect it.\n\n"
-        "If you feel the urge, please inform an owl at the exit so nobody starts a search party. "
-        "Ideally after the cake.",
+        "Migration is a natural instinct, and we respect it. \n\n "
+        "If you feel the urge, please inform someone at the exit so nobody starts a search party, ideally after the cake.",
     ),
     (
         "What if I accidentally fly into a window?",
-        "There are no windows in the jungle. This is one of the main reasons we chose it.\n\n"
-        "Should it happen anyway, the flamingos have been trained in first aid. "
-        "They will help you up while standing on one leg.",
+        "There are no windows at the party location, this being one of the main reasons we chose it.\n\n"
+        "Should it happen anyway, the Agile Tit-Tyrant has been trained in first aid. ",
     ),
     (
         "Can I park my nest at the venue?",
-        "Yes. Nest parking is available along the main branch.\n\n"
-        "Please keep the space in front of the waterfall clear, as it is reserved for the toucan. "
-        "Unattended eggs will be kept warm and returned at the end of the night.",
+        "Yes, the location offers good possibilities to set up your nest (aka tent or other) for the night.\n\n"
+        "Please keep the space in front of the mate dancing area free. Unattended eggs will be kept warm and returned at the end of the night.",
     ),
     (
         "Do birds wear pants?",
-        "Officially, no. Unofficially, the parrots have been seen in some very bold trousers.\n\n"
-        "The dress code asks for your most magnificent plumage. "
-        "Anything beyond that is at your own risk and will be commented on.",
+        "Officially, no. Unofficially, there might be some acceptable bold trousers. \n\n "
+        "The dress code asks for your most magnificent plumage. Anything beyond that is at your own risk and can be commented on.",
     ),
     (
         "What happens if two guests arrive as the same bird?",
-        "There will be a duel.\n\n"
-        "Weapons will be chosen by the toucan and are likely to involve dancing, loud singing "
-        "or a staring contest. The winner keeps the bird. "
-        "The loser becomes a very surprised sparrow for the rest of the night.",
+        "There will be a duel. \n\n"
+        "Weapons will be chosen by the White Heron and are likely to involve dancing, loud singing or a staring contest. The winner keeps the bird.",
     ),
     (
         "Are we allowed to mate dance?",
-        "The dance floor is open to all forms of expression, including the elaborate ones.\n\n"
-        "Please be considerate: keep the wing span within your own space, and if the other bird "
-        "walks away, that is your answer. The peacocks have been warned twice already.",
+        "The dance floor is open to all forms of expression, even the elaborate ones.\n\n "
+        "Please be considerate and keep the wing span within your own space. If the other bird walks away, that is your answer.",
     ),
 
     (   "Do we have to bring our own seeds?",
-        "NONONONONONONO",
+        "NO, there will be enough seeds, drinks and CAKE for everyone. If you have special drink requirements, you might want to bring some.",
     ),
 
 ]
